@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,7 +15,7 @@ use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 // is_admin is left out on purpose, so that no form can ever set it
 #[Fillable(['name', 'email', 'password', 'locale'])]
 #[Hidden(['password'])]
-class User extends Authenticatable implements JWTSubject
+class User extends Authenticatable implements HasLocalePreference, JWTSubject
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -41,6 +42,12 @@ class User extends Authenticatable implements JWTSubject
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    /** The language of the emails. */
+    public function preferredLocale(): string
+    {
+        return $this->locale;
     }
 
     public function getJWTIdentifier(): mixed

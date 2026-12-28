@@ -35,3 +35,5 @@ The browser sees the website and the API at the same address. On a developer's c
 **The language is sent with each request.** The website sends `Accept-Language: en` or `ja`, and the API answers in that language. The rest of the request stays the same.
 
 **A scheduler cancels unpaid orders.** Every minute it looks for orders that were not paid in time. In Docker it is the `scheduler` service. Online it needs one cron job that runs `php artisan schedule:run`.
+
+**Emails wait in a queue.** They are saved in the database, and the scheduler sends them every minute. If the mail server is down, the payment still goes through and the email is tried again. No second program has to run all the time.

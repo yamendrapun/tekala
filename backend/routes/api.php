@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\StatusController;
+use App\Http\Controllers\Api\StripeWebhookController;
 use Illuminate\Support\Facades\Route;
 
 // Every address here starts with /api/v1
@@ -39,6 +40,10 @@ Route::middleware('auth')->group(function (): void {
         Route::get('', 'index');
         Route::post('', 'store');
         Route::get('{number}', 'show');
+        Route::post('{number}/payment', 'pay');
         Route::post('{number}/cancel', 'cancel');
     });
 });
+
+// Not limited, because Stripe may report many payments at once. The signature protects it.
+Route::post('stripe/webhook', StripeWebhookController::class)->withoutMiddleware('throttle:api');

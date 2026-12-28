@@ -984,6 +984,58 @@
           }
         },
         {
+          "name": "Pay the order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('It gives a payment page', () => {",
+                  "  pm.response.to.have.status(200)",
+                  "  pm.expect(pm.response.json().data.url).to.include('stripe.com')",
+                  "})"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{locale}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders/{{order_number}}/payment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "{{order_number}}",
+                "payment"
+              ]
+            },
+            "description": "Needs the Stripe setup from the README. Open the url in a browser and pay with the card 4242 4242 4242 4242. Skip the cancel request afterwards.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
           "name": "Cancel the order",
           "event": [
             {

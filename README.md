@@ -4,7 +4,7 @@ A demo online shop for handmade crafts from Nepal and Japan, in English and Japa
 
 **Te** (手) is "hand" in Japanese and **kala** (कला) is "art" in Nepali.
 
-> The project is just starting. The API has accounts, products, a cart and orders. The shop itself is not built yet.
+> The project is just starting. The API has accounts, products, a cart, orders and test payments. The shop itself is not built yet.
 
 - [Architecture](docs/architecture.md)
 - [API design](docs/api.md)
@@ -37,7 +37,18 @@ The last command adds 24 crafts and two demo accounts, `customer@example.com` an
 | <http://localhost:8028> | Emails (Mailpit) |
 | <http://localhost:8112> | phpMyAdmin, after `docker compose up -d phpmyadmin`. Log in as `tekala` with the password `local-only` |
 
-To stop everything, run `docker compose --profile tools down`. Adding `-v` deletes the database too.
+To stop everything, run `docker compose --profile "*" down`. Adding `-v` deletes the database too.
+
+## Payments
+
+Payments use [Stripe](https://stripe.com) in test mode, so no real money is ever moved. Keys for real money are refused. Everything else works without this setup.
+
+1. Create a free Stripe account and copy the **secret key** of the test mode. It starts with `sk_test_`.
+2. Write it into `backend/.env` as `STRIPE_SECRET`.
+3. Run `docker compose run --rm --entrypoint sh stripe -c 'stripe listen --api-key "$STRIPE_SECRET" --print-secret'` and write the answer, which starts with `whsec_`, into `backend/.env` as `STRIPE_WEBHOOK_SECRET`.
+4. Run `docker compose up -d stripe`. It passes Stripe's messages on to the API.
+
+Pay with the card number `4242 4242 4242 4242`, any date in the future and any three digits.
 
 ## Checks
 

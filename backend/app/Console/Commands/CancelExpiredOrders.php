@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Actions\Orders\CancelOrder;
 use App\Enums\OrderStatus;
+use App\Exceptions\PaymentUnavailableException;
 use App\Models\Order;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -20,8 +21,12 @@ class CancelExpiredOrders extends Command
             ->where('expires_at', '<=', now())
             ->lazyById()
             ->each(function (Order $order) use ($cancelOrder): void {
-                if ($cancelOrder->handle($order)) {
-                    $this->info("Cancelled $order->number");
+                try {
+                    if ($cancelOrder->handle($order)) {
+                        $this->info("Cancelled $order->number");
+                    }
+                } catch (PaymentUnavailableException) {
+                    // Reported already. The next run tries this order again.
                 }
             });
     }

@@ -146,6 +146,25 @@ The answer has `subtotal`, `shipping_fee`, `total`, `tax` and `free_shipping_fro
 
 A new order is `pending`, and its crafts are kept until `expires_at`, 30 minutes later. An unpaid order can be cancelled by the customer. After 30 minutes, the shop cancels it.
 
+## Payment
+
+`POST /orders/{number}/payment` answers with the address of a payment page at Stripe:
+
+```json
+{ "data": { "url": "https://checkout.stripe.com/..." } }
+```
+
+1. The website sends the customer to that page. Asking again gives the same page.
+2. The customer pays with a card. The shop never sees the card number.
+3. Stripe tells the API through `POST /stripe/webhook`. Only this makes the order `paid`. The message is signed, and one without a valid signature gives 400.
+4. The customer gets an email.
+
+A visit to the "thank you" page proves nothing, because anybody can open that address.
+
+Before an order is cancelled, the API closes its payment page at Stripe. If the customer has paid in the same moment, the order becomes `paid` and is not cancelled. If Stripe can't be reached, the order stays as it is and the shop tries again a minute later, so nobody can pay for a cancelled order.
+
+The answer is 409 when the order can't be paid any more, and 503 when Stripe can't be reached.
+
 ## Addresses
 
 The shop only ships inside Japan. `prefecture` is the Japanese name, such as `東京都`. `phone` and `postal_code` may be written with or without hyphens and in wide digits. A customer can save 10 addresses.

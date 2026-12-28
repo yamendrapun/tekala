@@ -8,3 +8,10 @@ Schedule::command('model:prune', ['--model' => [RefreshToken::class]])->daily();
 
 // Gives the crafts of unpaid orders back to other customers
 Schedule::command('orders:cancel-expired')->everyMinute()->withoutOverlapping();
+
+// Sends the emails that wait in the queue. This way the shop needs no second program
+// that always runs.
+Schedule::command('queue:work', ['--stop-when-empty', '--max-time=50'])
+    ->everyMinute()
+    ->withoutOverlapping(5)
+    ->runInBackground();

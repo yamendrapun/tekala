@@ -118,7 +118,8 @@ Only customers who bought the product can review it.
 | subtotal, shipping_fee, total | whole yen | Include tax |
 | tax | whole yen | The part of the total that is tax |
 | ship_name, ship_phone, ship_postal_code, ship_prefecture, ship_city, ship_line1, ship_line2 | text | A copy of the address |
-| stripe_session_id | text, unique, optional | Connects the order to its payment |
+| stripe_session_id | text, unique, optional | The payment page at Stripe |
+| stripe_payment_intent_id | text, optional | The payment itself, needed to give money back |
 | expires_at | time | When an unpaid order is cancelled |
 | paid_at, shipped_at, cancelled_at | time, optional | |
 
