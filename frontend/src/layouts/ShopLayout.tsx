@@ -20,7 +20,12 @@ export function ShopLayout() {
       </main>
 
       <footer className="mt-10 border-t border-stone-200 bg-white">
-        <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-stone-600">{text.demoNote}</p>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-4 py-4 text-sm text-stone-600">
+          <p className="py-2">{text.demoNote}</p>
+          <Link to="/photo-credits" className="py-2 underline">
+            {text.photoCredits}
+          </Link>
+        </div>
       </footer>
       <ScrollRestoration />
     </div>

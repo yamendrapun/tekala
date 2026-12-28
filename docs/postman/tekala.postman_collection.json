@@ -812,6 +812,49 @@
               }
             }
           ]
+        },
+        {
+          "name": "Photo credits",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{locale}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photo-credits",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photo-credits"
+              ]
+            },
+            "description": "The photographers and licences of the demo photos.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('It lists the photo credits', () => {",
+                  "  pm.response.to.have.status(200)",
+                  "  pm.expect(pm.response.json().data).to.be.an('array')",
+                  "})"
+                ]
+              }
+            }
+          ]
         }
       ]
     },

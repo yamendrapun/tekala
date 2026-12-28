@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PasswordController;
+use App\Http\Controllers\Api\PhotoCreditController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ProductIdeaController;
 use App\Http\Controllers\Api\ReviewController;
@@ -24,6 +25,7 @@ Route::get('products', [ProductController::class, 'index']);
 Route::get('products/{slug}', [ProductController::class, 'show']);
 Route::get('products/{slug}/reviews', [ReviewController::class, 'index']);
 Route::get('product-ideas', [ProductIdeaController::class, 'index']);
+Route::get('photo-credits', PhotoCreditController::class);
 Route::post('cart/quote', [CartController::class, 'quote']);
 
 Route::prefix('auth')->controller(AuthController::class)->group(function (): void {

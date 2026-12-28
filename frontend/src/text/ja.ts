@@ -6,6 +6,9 @@ export const ja: typeof en = {
   menu: 'メニュー',
   language: '言語',
   demoNote: 'これはデモショップです。実際の販売は行っていません。',
+  photoCredits: '写真のクレジット',
+  photoCreditsNote:
+    'このショップの商品は架空のもので、写真は似たものを使用しています。写真はWikimedia Commons、Unsplash、Pexelsのものを、切り抜きと縮小をして、元のライセンスのまま掲載しています。写真を公開してくださっている皆さまに感謝します。',
 
   shop: '商品一覧',
   nepal: 'ネパール',
