@@ -1,0 +1,13 @@
+# Tekala (テカラ)
+
+A demo online shop for handmade crafts from Nepal and Japan, in English and Japanese. Customers can buy with test payments and vote for the products the shop should bring next.
+
+**Te** (手) is "hand" in Japanese and **kala** (कला) is "art" in Nepali.
+
+> The project is being planned. There is no code to run yet.
+
+- [Database design](docs/database.md)
+
+## Planned tools
+
+Laravel 13, React 19, TypeScript, Inertia, Tailwind CSS, MySQL and Docker.

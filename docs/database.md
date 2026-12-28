@@ -1,0 +1,160 @@
+# Database design
+
+## Overview
+
+```mermaid
+erDiagram
+    users ||--o{ addresses : saves
+    users |o--o{ orders : places
+    users ||--o{ reviews : writes
+    users ||--o{ votes : casts
+    categories ||--o{ products : groups
+    products ||--o{ product_images : shows
+    products |o--o{ order_items : "sold as"
+    products ||--o{ stock_movements : counts
+    products ||--o{ reviews : receives
+    products |o--o{ product_ideas : "brought back or created from"
+    orders ||--|{ order_items : contains
+    orders |o--o{ stock_movements : causes
+    product_ideas ||--o{ votes : collects
+```
+
+Every table also has `id`, `created_at` and `updated_at`. "Optional" means that the column may be empty.
+
+## Shop
+
+### users
+
+Laravel's own table for accounts, with two more columns.
+
+| Column | Type | Notes |
+|---|---|---|
+| is_admin | boolean | No by default. Never set from a form. |
+| locale | `en` or `ja` | The language of the emails |
+
+### categories
+
+| Column | Type | Notes |
+|---|---|---|
+| slug | text, unique | Used in the address of the page |
+| name_en, name_ja | text | |
+| position | number | The order in the menu |
+
+### products
+
+| Column | Type | Notes |
+|---|---|---|
+| category_id | link | A category with products can't be deleted |
+| slug | text, unique | |
+| name_en, name_ja | text | |
+| description_en, description_ja | long text | |
+| origin | `nepal` or `japan` | |
+| price | whole yen | Includes tax |
+| stock | number, 0 or more | How many can be sold now |
+| is_published | boolean | Hides a product without deleting it |
+
+### product_images
+
+| Column | Type | Notes |
+|---|---|---|
+| product_id | link | Deleted with the product |
+| path | text | |
+| alt_en, alt_ja | text | Describes the picture for people who can't see it |
+| position | number | The first one is the main picture |
+
+### stock_movements
+
+The history of every change in stock, so that a wrong number can be explained.
+
+| Column | Type | Notes |
+|---|---|---|
+| product_id | link | |
+| order_id | link, optional | |
+| user_id | link, optional | The admin who changed it by hand |
+| change | number | Such as `-2` or `10` |
+| reason | `order`, `cancelled`, `restock` or `correction` | |
+
+### reviews
+
+| Column | Type | Notes |
+|---|---|---|
+| product_id, user_id | links | One review for each customer and product |
+| rating | 1 to 5 | |
+| comment | long text, optional | |
+
+Only customers who bought the product can review it.
+
+## Orders
+
+### addresses
+
+| Column | Type | Notes |
+|---|---|---|
+| user_id | link | Deleted with the account |
+| name, phone | text | |
+| postal_code, prefecture, city, line1 | text | The shop only ships inside Japan |
+| line2 | text, optional | Building and room |
+
+### orders
+
+| Column | Type | Notes |
+|---|---|---|
+| number | text, unique | Shown to the customer, and hard to guess |
+| user_id | link, optional | Empty after the customer deletes the account |
+| status | `pending`, `paid`, `shipped` or `cancelled` | |
+| subtotal, shipping_fee, total | whole yen | Include tax |
+| tax | whole yen | The part of the total that is tax |
+| ship_name, ship_phone, ship_postal_code, ship_prefecture, ship_city, ship_line1, ship_line2 | text | A copy of the address |
+| stripe_session_id | text, unique, optional | Connects the order to its payment |
+| expires_at | time | When an unpaid order is cancelled |
+| paid_at, shipped_at, cancelled_at | time, optional | |
+
+### order_items
+
+| Column | Type | Notes |
+|---|---|---|
+| order_id | link | |
+| product_id | link, optional | Empty if the product is deleted later |
+| name_en, name_ja | text | A copy from the time of the order |
+| unit_price | whole yen | A copy from the time of the order |
+| quantity | number, 1 or more | |
+
+A product appears once in each order.
+
+## Voting
+
+### product_ideas
+
+Products that customers can vote for. Only the admin adds them.
+
+| Column | Type | Notes |
+|---|---|---|
+| product_id | link, optional | A sold-out product, or the new product when it arrives |
+| name_en, name_ja | text | |
+| description_en, description_ja | long text | |
+| origin | `nepal` or `japan` | |
+| image_path | text, optional | |
+| status | `open`, `planned` or `in_shop` | Votes are only possible while it is `open` or `planned` |
+
+### votes
+
+| Column | Type | Notes |
+|---|---|---|
+| product_idea_id, user_id | links | Unique together, so nobody can vote twice |
+| notified_at | time, optional | Stops the same email from being sent twice |
+
+## Decisions
+
+**Prices are whole yen and include tax.** Yen has no decimals, and shops in Japan must show the price with tax. Everything here has 10% tax, so the tax inside a total is `total * 10 / 110`, rounded down.
+
+**Orders keep a copy of names, prices and the address.** An old order must not change when a product gets a new price or a customer moves.
+
+**The cart is in the session, not in a table.** Visitors can fill it before they log in. It holds only product ids and quantities, and the server looks up the prices. The cost is that a cart doesn't follow the customer to another device.
+
+**Stock goes down when the order is placed, not when it is paid.** The server locks the product rows, checks the stock and creates the order in one transaction, so two people can't buy the last item. If the order isn't paid before `expires_at`, it is cancelled and the stock goes back.
+
+**Only Stripe can mark an order as paid.** Stripe tells the server directly. A visit to the "thank you" page proves nothing.
+
+**`stock` is stored, and also explained by `stock_movements`.** Adding up the history for every product page would be slow. Both are always changed together, and a test checks that they agree.
+
+**Two languages are two columns.** With only English and Japanese this is easier to read and search than a separate translations table. A third language would be a reason to change it.
