@@ -8,9 +8,11 @@ use App\Models\OrderItem;
 use Closure;
 use RuntimeException;
 use Stripe\Checkout\Session;
+use Stripe\ErrorObject;
 use Stripe\Exception\ApiErrorException;
 use Stripe\Exception\InvalidRequestException;
-use Stripe\Service\Checkout\SessionService;
+use Stripe\Refund;
+use Stripe\Service\V1\V1ServiceFactory;
 use Stripe\StripeClient;
 
 /**
@@ -34,7 +36,7 @@ class StripeCheckout
             $lines[] = $this->line(__('shop.shipping'), $order->shipping_fee);
         }
 
-        return $this->ask(fn (SessionService $sessions) => $sessions->create([
+        return CheckoutSession::fromStripe($this->ask(fn (V1ServiceFactory $stripe) => $stripe->checkout->sessions->create([
             'mode' => 'payment',
             'line_items' => $lines,
             // Cards only. Paying at a convenience store can take days, but the crafts
@@ -50,12 +52,14 @@ class StripeCheckout
             'expires_at' => $order->expires_at->addMinutes(31)->getTimestamp(),
         ], [
             'idempotency_key' => "order-$order->number-$locale",
-        ]));
+        ])));
     }
 
     public function find(string $sessionId): CheckoutSession
     {
-        return $this->ask(fn (SessionService $sessions) => $sessions->retrieve($sessionId));
+        return CheckoutSession::fromStripe($this->ask(
+            fn (V1ServiceFactory $stripe) => $stripe->checkout->sessions->retrieve($sessionId),
+        ));
     }
 
     /**
@@ -65,18 +69,49 @@ class StripeCheckout
      */
     public function close(string $sessionId): CheckoutSession
     {
-        return $this->ask(function (SessionService $sessions) use ($sessionId) {
+        return CheckoutSession::fromStripe($this->ask(function (V1ServiceFactory $stripe) use ($sessionId): Session {
             try {
-                return $sessions->expire($sessionId);
+                return $stripe->checkout->sessions->expire($sessionId);
             } catch (InvalidRequestException) {
                 // Only an open page can be closed. Find out what happened to this one.
-                return $sessions->retrieve($sessionId);
+                return $stripe->checkout->sessions->retrieve($sessionId);
+            }
+        }));
+    }
+
+    /**
+     * Give all the money back. Asking twice for the same order pays back only once.
+     */
+    public function refund(string $paymentIntentId, string $orderNumber): void
+    {
+        $this->ask(function (V1ServiceFactory $stripe) use ($paymentIntentId, $orderNumber): void {
+            try {
+                $refund = $stripe->refunds->create(
+                    ['payment_intent' => $paymentIntentId],
+                    ['idempotency_key' => "refund-$orderNumber"],
+                );
+            } catch (InvalidRequestException $exception) {
+                // Somebody did it in Stripe's own dashboard, which is just as good
+                if ($exception->getStripeCode() === ErrorObject::CODE_CHARGE_ALREADY_REFUNDED) {
+                    return;
+                }
+
+                throw $exception;
+            }
+
+            if (in_array($refund->status, [Refund::STATUS_FAILED, Refund::STATUS_CANCELED], true)) {
+                throw new RuntimeException("Stripe could not refund $orderNumber.");
             }
         });
     }
 
-    /** @param  Closure(SessionService): Session  $question */
-    private function ask(Closure $question): CheckoutSession
+    /**
+     * @template T
+     *
+     * @param  Closure(V1ServiceFactory): T  $question
+     * @return T
+     */
+    private function ask(Closure $question): mixed
     {
         try {
             $secret = (string) config('services.stripe.secret');
@@ -88,7 +123,7 @@ class StripeCheckout
 
             $stripe = new StripeClient(['api_key' => $secret, 'max_network_retries' => 1]);
 
-            return CheckoutSession::fromStripe($question($stripe->v1->checkout->sessions));
+            return $question($stripe->v1);
         } catch (ApiErrorException|RuntimeException $exception) {
             report($exception);
 

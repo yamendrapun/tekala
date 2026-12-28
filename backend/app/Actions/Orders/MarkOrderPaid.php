@@ -26,8 +26,8 @@ class MarkOrderPaid
             $order = Order::query()->with('user')->where('stripe_session_id', $session->id)->lockForUpdate()->first();
 
             if ($order?->status !== OrderStatus::Pending || $order->total !== $session->total) {
-                // Paid or shipped already is normal. Everything else needs a person.
-                if (! in_array($order?->status, [OrderStatus::Paid, OrderStatus::Shipped], true)) {
+                // A payment that is known already is normal. Everything else needs a person.
+                if ($order?->paid_at === null) {
                     Log::critical('Stripe reports a payment that fits no open order.', ['session' => $session->id]);
                 }
 

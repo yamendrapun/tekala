@@ -165,6 +165,33 @@ Before an order is cancelled, the API closes its payment page at Stripe. If the 
 
 The answer is 409 when the order can't be paid any more, and 503 when Stripe can't be reached.
 
+## Admin
+
+Every request looks up in the database if the account is an admin. The token doesn't say so, because an old token would keep the right for up to 15 minutes. Everybody else gets 403.
+
+**Crafts.** A new craft is hidden and has a stock of 0. The admin gets both languages at once, such as `name_en` and `name_ja`, and finds crafts by `id`, because the slug can change. `GET /admin/products` takes the same parameters as the shop, and also `is_published` and `sort=stock`. A craft that was ordered can't be deleted, only hidden, or its history would be lost. A category with crafts can't be deleted either. Both give 409.
+
+**Stock.** `POST /admin/products/{id}/stock` takes how many come or go, not the new number, so that a sale in the same moment is not overwritten:
+
+```json
+{ "change": 10, "reason": "restock" }
+```
+
+`reason` is `restock` or `correction`. The history shows who did it. A stock below 0 gives 409.
+
+**Orders.** `GET /admin/orders` takes `status` and `search`, which looks for an order number, name or email.
+
+| Status | Ship | Cancel |
+|---|---|---|
+| `pending` | 409 | Cancelled, and the stock goes back |
+| `paid` | Shipped, with an email | All the money goes back through Stripe, then the same, with an email |
+| `shipped` | 409 | 409 |
+| `cancelled` | 409 | 409 |
+
+If Stripe can't be reached, the answer is 503 and the order stays `paid`. Trying again is safe, because Stripe pays back only once.
+
+**Overview.** `GET /admin/overview` has the `sales` of today and of the last 30 days without refunded orders, the number of `orders_to_ship`, and up to 10 crafts with `low_stock`, which means 3 or fewer. A day starts at midnight in Japan.
+
 ## Addresses
 
 The shop only ships inside Japan. `prefecture` is the Japanese name, such as `東京都`. `phone` and `postal_code` may be written with or without hyphens and in wide digits. A customer can save 10 addresses.
@@ -216,11 +243,12 @@ All start with `/admin` and need an admin account.
 | Request | What it does |
 |---|---|
 | `GET /admin/overview` | Sales and what needs attention |
-| `/admin/categories`, `/admin/products` | List, create, change and delete |
+| `/admin/categories`, `/admin/categories/{id}` | List, create, change and delete |
+| `/admin/products`, `/admin/products/{id}` | List, show, create, change and delete |
 | `POST /admin/products/{id}/images`, `DELETE /admin/images/{id}` | Pictures |
 | `GET /admin/products/{id}/stock`, `POST /admin/products/{id}/stock` | Stock history, or a change by hand |
 | `GET /admin/orders`, `GET /admin/orders/{number}` | All orders |
-| `POST /admin/orders/{number}/ship`, `POST /admin/orders/{number}/cancel` | Move an order on |
+| `POST /admin/orders/{number}/ship`, `POST /admin/orders/{number}/cancel` | Send an order, or cancel it and give the money back |
 | `/admin/product-ideas` | List with votes, create, change and delete |
 | `GET /admin/reviews`, `DELETE /admin/reviews/{id}` | Reviews |
 
@@ -232,4 +260,4 @@ All start with `/admin` and need an admin account.
 
 ## Testing with Postman
 
-Import both files from [docs/postman](postman) and choose the environment **Tekala local**. **Log in** saves the access token for the other requests.
+Import both files from [docs/postman](postman) and choose the environment **Tekala local**. **Log in** saves the access token for the other requests. The folder **Admin** has its own login.

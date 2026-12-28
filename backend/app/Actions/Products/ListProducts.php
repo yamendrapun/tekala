@@ -10,14 +10,17 @@ class ListProducts
 {
     /**
      * @param  array<string, mixed>  $filters  Already checked by ListProductsRequest
+     * @param  bool  $includeHidden  Only for the admin
      * @return LengthAwarePaginator<int, Product>
      */
-    public function handle(array $filters, int $perPage): LengthAwarePaginator
+    public function handle(array $filters, int $perPage, bool $includeHidden = false): LengthAwarePaginator
     {
         $sort = $filters['sort'] ?? '-created_at';
         $direction = str_starts_with($sort, '-') ? 'desc' : 'asc';
 
-        return Product::published()
+        return Product::query()
+            ->unless($includeHidden, fn (Builder $query) => $query->where('is_published', true))
+            ->when(isset($filters['is_published']), fn (Builder $query) => $query->where('is_published', (bool) $filters['is_published']))
             ->with(['category', 'images'])
             ->when($filters['category'] ?? null, fn (Builder $query, string $slug) => $query->whereRelation('category', 'slug', $slug))
             ->when($filters['origin'] ?? null, fn (Builder $query, string $origin) => $query->where('origin', $origin))

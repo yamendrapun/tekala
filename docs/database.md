@@ -81,7 +81,7 @@ The history of every change in stock, so that a wrong number can be explained.
 
 | Column | Type | Notes |
 |---|---|---|
-| product_id | link | |
+| product_id | link | A craft that was ordered can't be deleted, so its history stays |
 | order_id | link, optional | |
 | user_id | link, optional | The admin who changed it by hand |
 | change | number | Such as `-2` or `10` |
@@ -122,6 +122,7 @@ Only customers who bought the product can review it.
 | stripe_payment_intent_id | text, optional | The payment itself, needed to give money back |
 | expires_at | time | When an unpaid order is cancelled |
 | paid_at, shipped_at, cancelled_at | time, optional | |
+| refunded_at | time, optional | When the money went back. The status is then `cancelled` |
 
 ### order_items
 

@@ -16,4 +16,10 @@ return [
 
     'max_addresses' => 10,
 
+    // The admin is told when this many or fewer are left
+    'low_stock' => 3,
+
+    // Decides when a day starts in the sales numbers. Times are saved in UTC.
+    'timezone' => 'Asia/Tokyo',
+
 ];

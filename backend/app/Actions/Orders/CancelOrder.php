@@ -2,9 +2,8 @@
 
 namespace App\Actions\Orders;
 
-use App\Actions\Stock\ChangeStock;
+use App\Actions\Stock\ReturnStock;
 use App\Enums\OrderStatus;
-use App\Enums\StockReason;
 use App\Models\Order;
 use App\Services\StripeCheckout;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 class CancelOrder
 {
     public function __construct(
-        private readonly ChangeStock $changeStock,
+        private readonly ReturnStock $returnStock,
         private readonly StripeCheckout $stripe,
         private readonly MarkOrderPaid $markOrderPaid,
     ) {}
@@ -42,12 +41,7 @@ class CancelOrder
 
             $order->update(['status' => OrderStatus::Cancelled, 'cancelled_at' => now()]);
 
-            foreach ($order->items()->with('product')->reorder('product_id')->get() as $item) {
-                // The product may have been deleted since
-                if ($item->product !== null) {
-                    $this->changeStock->handle($item->product, $item->quantity, StockReason::Cancelled, $order);
-                }
-            }
+            $this->returnStock->handle($order);
 
             return true;
         }, attempts: 3);

@@ -17,6 +17,7 @@ class OrderDetailResource extends OrderResource
             'paid_at' => $this->paid_at?->toIso8601ZuluString(),
             'shipped_at' => $this->shipped_at?->toIso8601ZuluString(),
             'cancelled_at' => $this->cancelled_at?->toIso8601ZuluString(),
+            'refunded_at' => $this->refunded_at?->toIso8601ZuluString(),
             'address' => [
                 'name' => $this->ship_name,
                 'phone' => $this->ship_phone,

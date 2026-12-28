@@ -1,7 +1,7 @@
 <x-mail::message>
-# {{ __('mail.order_paid.title') }}
+# {{ $title }}
 
-{{ __('mail.order_paid.text', ['number' => $order->number]) }}
+{{ $text }}
 
 <x-mail::table>
 | {{ __('mail.craft') }} | {{ __('mail.quantity') }} | {{ __('mail.price') }} |
