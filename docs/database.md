@@ -151,10 +151,12 @@ Products that customers can vote for. Only the admin adds them.
 
 **The cart is in the session, not in a table.** Visitors can fill it before they log in. It holds only product ids and quantities, and the server looks up the prices. The cost is that a cart doesn't follow the customer to another device.
 
-**Stock goes down when the order is placed, not when it is paid.** The server locks the product rows, checks the stock and creates the order in one transaction, so two people can't buy the last item. If the order isn't paid before `expires_at`, it is cancelled and the stock goes back.
+**Stock goes down when the order is placed, not when it is paid.** The server locks the product rows, checks the stock and creates the order in one transaction, so two people can't buy the last item. If the order isn't paid within 30 minutes (`expires_at`), it is cancelled and the stock goes back.
+
+**Shipping is ¥600, and free from ¥10,000.** The fee is copied into the order, so a new fee doesn't change old orders.
 
 **Only Stripe can mark an order as paid.** Stripe tells the server directly. A visit to the "thank you" page proves nothing.
 
 **`stock` is stored, and also explained by `stock_movements`.** Adding up the history for every product page would be slow. Both are always changed together, and a test checks that they agree.
 
-**Two languages are two columns.** With only English and Japanese this is easier to read and search than a separate translations table. A third language would be a reason to change it.
+**Two languages are two columns.** With only English and Japanese this is easier to read and search than a separate translations table. A third language would be a reason to change it. The original Nepali name of a craft, such as ढाका, is part of the description.

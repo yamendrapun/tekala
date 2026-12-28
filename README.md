@@ -7,6 +7,7 @@ A demo online shop for handmade crafts from Nepal and Japan, in English and Japa
 > The project is being planned. There is no code to run yet.
 
 - [Database design](docs/database.md)
+- [Screens](docs/screens.md)
 
 ## Planned tools
 
