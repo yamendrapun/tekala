@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { useAuth } from '../auth/auth-context'
+import { useCart } from '../cart/cart'
 import { shopAddress } from '../products/filters'
 import { setLocale, useLocale, useText } from '../text/locale'
 
@@ -42,10 +43,11 @@ function Header() {
   return (
     <header className="border-b border-stone-200 bg-white">
       <div className="mx-auto max-w-6xl px-4 py-2 lg:flex lg:items-center lg:gap-6">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="py-2 font-display text-2xl font-bold text-orange-900">
+        <div className="flex items-center justify-between lg:contents">
+          <Link to="/" className="mr-auto py-2 font-display text-2xl font-bold text-orange-900">
             Tekala
           </Link>
+          <CartLink />
           <button
             type="button"
             aria-expanded={isOpen}
@@ -65,6 +67,18 @@ function Header() {
         </div>
       </div>
     </header>
+  )
+}
+
+function CartLink() {
+  const text = useText()
+  const count = useCart().reduce((sum, item) => sum + item.quantity, 0)
+
+  // Always visible: next to the menu button on a phone, at the end on a wide screen
+  return (
+    <Link to="/cart" className="px-3 py-3 font-medium hover:underline lg:order-last lg:-mr-2 lg:px-2">
+      {text.cart(count)}
+    </Link>
   )
 }
 
