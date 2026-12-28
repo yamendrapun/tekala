@@ -1,1 +1,36 @@
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: system-ui, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+  /* For headings. These fonts are already on most computers, so nothing has to be loaded. */
+  --font-display: 'Iowan Old Style', Palatino, Georgia, 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+}
+
+@layer base {
+  h1,
+  h2 {
+    @apply font-display text-balance;
+  }
+
+  /* Breaks a Japanese line between words and not inside one */
+  :lang(ja) :is(h1, h2, h3, p) {
+    word-break: auto-phrase;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-orange-900;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* A woven pattern for Nepal and waves for Japan. Also shown when a craft has no photo. */
+@utility pattern-nepal {
+  background: url('./assets/nepal.svg');
+}
+
+@utility pattern-japan {
+  background: url('./assets/japan.svg');
+}

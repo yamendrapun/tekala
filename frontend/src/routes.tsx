@@ -5,13 +5,17 @@ import { AccountPage } from './pages/AccountPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { ProductPage } from './pages/ProductPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { ShopPage } from './pages/ShopPage'
 
 export const routes: RouteObject[] = [
   {
     element: <ShopLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: 'products', element: <ShopPage /> },
+      { path: 'products/:slug', element: <ProductPage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },
       { element: <RequireLogin />, children: [{ path: 'account', element: <AccountPage /> }] },

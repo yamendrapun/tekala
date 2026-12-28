@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import { ApiError } from "../lib/api";
+import { useText } from "../text/locale";
 
 type Props = {
   onSubmit: (values: Record<string, FormDataEntryValue>) => Promise<void>;
@@ -10,6 +11,7 @@ type Props = {
 };
 
 export function Form({ onSubmit, submitLabel, children }: Props) {
+  const text = useText();
   const form = useRef<HTMLFormElement>(null);
   const { mutate, isPending, error } = useMutation({ mutationFn: onSubmit });
 
@@ -38,7 +40,7 @@ export function Form({ onSubmit, submitLabel, children }: Props) {
         >
           {error instanceof ApiError
             ? error.message
-            : "We could not reach the shop. Please try again."}
+            : text.noConnection}
         </p>
       )}
 
@@ -49,7 +51,7 @@ export function Form({ onSubmit, submitLabel, children }: Props) {
         aria-disabled={isPending}
         className="w-full rounded-lg bg-orange-900 px-4 py-3 font-semibold text-white hover:bg-orange-800 aria-disabled:opacity-60"
       >
-        {isPending ? "Please wait..." : submitLabel}
+        {isPending ? text.pleaseWait : submitLabel}
       </button>
     </form>
   );

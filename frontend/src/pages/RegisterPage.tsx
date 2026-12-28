@@ -2,28 +2,32 @@ import { Link, Navigate, useLocation } from 'react-router'
 import { useAuth } from '../auth/auth-context'
 import { Form } from '../components/Form'
 import { TextField } from '../components/TextField'
+import { usePageTitle } from '../lib/usePageTitle'
+import { useText } from '../text/locale'
 
 export function RegisterPage() {
   const { user, register } = useAuth()
   const { state } = useLocation()
+  const text = useText()
+  usePageTitle(text.createAnAccount)
 
   if (user) return <Navigate to={state?.from ?? '/account'} replace />
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="mb-6 text-3xl font-bold">Create an account</h1>
+      <h1 className="mb-6 text-3xl font-bold">{text.createAnAccount}</h1>
 
-      <Form onSubmit={register} submitLabel="Create account">
+      <Form onSubmit={register} submitLabel={text.createAccount}>
         {(errors) => (
           <>
-            <TextField label="Name" name="name" autoComplete="name" errors={errors.name} />
-            <TextField label="Email" name="email" type="email" autoComplete="email" errors={errors.email} />
+            <TextField label={text.name} name="name" autoComplete="name" errors={errors.name} />
+            <TextField label={text.email} name="email" type="email" autoComplete="email" errors={errors.email} />
             <TextField
-              label="Password"
+              label={text.password}
               name="password"
               type="password"
               autoComplete="new-password"
-              hint="At least 8 characters"
+              hint={text.passwordHint}
               errors={errors.password}
             />
           </>
@@ -31,9 +35,9 @@ export function RegisterPage() {
       </Form>
 
       <p className="mt-6">
-        Already have an account?{' '}
+        {text.haveAccount}{' '}
         <Link to="/login" state={state} className="font-medium underline">
-          Log in
+          {text.logIn}
         </Link>
       </p>
     </div>

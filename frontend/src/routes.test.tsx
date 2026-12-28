@@ -1,25 +1,23 @@
 import { screen } from '@testing-library/react'
-import { expect, test, vi } from 'vitest'
-import { open } from './test-utils'
-
-test('the home page says that the API works', async () => {
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ data: { name: 'Tekala', status: 'ok' } })))
-
-  open('/')
-
-  expect(await screen.findByText('The API and the database work.')).toBeTruthy()
-})
-
-test('the home page says when the API is down', async () => {
-  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
-
-  open('/')
-
-  expect(await screen.findByText('The API does not answer.')).toBeTruthy()
-})
+import userEvent from '@testing-library/user-event'
+import { expect, test } from 'vitest'
+import { fakeApi, open } from './test-utils'
 
 test('an unknown address shows the not found page', () => {
   open('/nothing-here')
 
   expect(screen.getByRole('heading', { name: "We can't find this page" })).toBeTruthy()
+  expect(document.title).toBe("We can't find this page | Tekala")
+})
+
+test('the language changes the page and asks the API again', async () => {
+  const requests = fakeApi({ 'GET /products?per_page=4': () => [200, { data: [] }] })
+  open('/')
+
+  await userEvent.click(await screen.findByRole('button', { name: '日本語' }))
+
+  expect(await screen.findByRole('heading', { name: 'ネパールと日本の手しごと' })).toBeTruthy()
+  expect(document.documentElement.lang).toBe('ja')
+  expect(localStorage.getItem('tekala.locale')).toBe('ja')
+  expect(requests).toHaveLength(2)
 })

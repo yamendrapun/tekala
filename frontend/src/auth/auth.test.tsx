@@ -75,12 +75,12 @@ test('a customer is still logged in after a reload', async () => {
 })
 
 test('a visitor without a login does not ask for a new token', async () => {
-  const requests = fakeApi({ 'GET /status': () => [200, { data: {} }] })
+  const requests = fakeApi({ 'GET /products?per_page=4': () => [200, { data: [] }] })
 
   open('/')
 
   expect(await screen.findByRole('link', { name: 'Log in' })).toBeTruthy()
-  expect(requests).toEqual(['GET /status'])
+  expect(requests).toEqual(['GET /products?per_page=4'])
 })
 
 test('an access token that is too old is replaced without the customer noticing', async () => {
