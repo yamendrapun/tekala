@@ -4,7 +4,9 @@ namespace App\Models;
 
 use App\Enums\OrderStatus;
 use Carbon\CarbonImmutable;
+use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Attributes\Unguarded;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -18,10 +20,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $paid_at
  * @property CarbonImmutable|null $shipped_at
  * @property CarbonImmutable|null $cancelled_at
+ * @property CarbonImmutable|null $refunded_at
  */
 #[Unguarded]
 class Order extends Model
 {
+    /** @use HasFactory<OrderFactory> */
+    use HasFactory;
+
     /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
@@ -44,6 +50,7 @@ class Order extends Model
             'paid_at' => 'immutable_datetime',
             'shipped_at' => 'immutable_datetime',
             'cancelled_at' => 'immutable_datetime',
+            'refunded_at' => 'immutable_datetime',
         ];
     }
 }

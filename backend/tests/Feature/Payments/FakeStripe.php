@@ -16,6 +16,8 @@ class FakeStripe implements ClientInterface
 
     public bool $isDown = false;
 
+    public bool $isRefunded = false;
+
     public function __construct(private readonly int $total) {}
 
     /**
@@ -43,6 +45,16 @@ class FakeStripe implements ClientInterface
             }
 
             $this->status = 'expired';
+        }
+
+        if ($path === '/v1/refunds') {
+            if ($this->isRefunded) {
+                return ['{"error":{"message":"Refunded","type":"invalid_request_error","code":"charge_already_refunded"}}', 400, []];
+            }
+
+            $this->isRefunded = true;
+
+            return ['{"id":"re_1","object":"refund","status":"succeeded"}', 200, []];
         }
 
         return [(string) json_encode($this->session()), 200, []];

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AddressController;
+use App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CategoryController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\StatusController;
 use App\Http\Controllers\Api\StripeWebhookController;
+use App\Http\Middleware\EnsureAdmin;
 use Illuminate\Support\Facades\Route;
 
 // Every address here starts with /api/v1
@@ -42,6 +44,37 @@ Route::middleware('auth')->group(function (): void {
         Route::get('{number}', 'show');
         Route::post('{number}/payment', 'pay');
         Route::post('{number}/cancel', 'cancel');
+    });
+
+    Route::prefix('admin')->middleware(EnsureAdmin::class)->group(function (): void {
+        Route::get('overview', Admin\OverviewController::class);
+
+        Route::prefix('categories')->controller(Admin\CategoryController::class)->group(function (): void {
+            Route::get('', 'index');
+            Route::post('', 'store');
+            Route::patch('{id}', 'update')->whereNumber('id');
+            Route::delete('{id}', 'destroy')->whereNumber('id');
+        });
+
+        Route::prefix('products')->controller(Admin\ProductController::class)->group(function (): void {
+            Route::get('', 'index');
+            Route::post('', 'store');
+            Route::get('{id}', 'show')->whereNumber('id');
+            Route::patch('{id}', 'update')->whereNumber('id');
+            Route::delete('{id}', 'destroy')->whereNumber('id');
+        });
+
+        Route::prefix('products/{id}/stock')->controller(Admin\StockController::class)->group(function (): void {
+            Route::get('', 'index')->whereNumber('id');
+            Route::post('', 'store')->whereNumber('id');
+        });
+
+        Route::prefix('orders')->controller(Admin\OrderController::class)->group(function (): void {
+            Route::get('', 'index');
+            Route::get('{number}', 'show');
+            Route::post('{number}/ship', 'ship');
+            Route::post('{number}/cancel', 'cancel');
+        });
     });
 });
 
