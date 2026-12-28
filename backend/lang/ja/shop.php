@@ -10,6 +10,8 @@ return [
     'not_enough_stock' => '申し訳ありません。「:name」の在庫が足りません（残り:stock点）。',
     'payment_unavailable' => '決済サービスに接続できません。しばらくしてからもう一度お試しください。',
     'product_was_ordered' => 'この商品は注文されたことがあるため削除できません。代わりに非公開にしてください。',
+    'review_needs_order' => 'レビューを書けるのは、この商品を購入された方だけです。',
+    'reviewed_already' => 'この商品のレビューはすでに投稿済みです。内容は変更できます。',
     'shipping' => '送料',
     'stock_below_zero' => '在庫を0未満にはできません（現在:stock点）。',
     'too_many_addresses' => '登録できる住所の上限に達しています。先に1件削除してください。',

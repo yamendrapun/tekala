@@ -10,6 +10,8 @@ return [
     'not_enough_stock' => 'Sorry, there are not enough left of ":name" (:stock in stock).',
     'payment_unavailable' => "The payment service can't be reached. Please try again in a moment.",
     'product_was_ordered' => 'This craft has been ordered and can no longer be deleted. Please hide it instead.',
+    'review_needs_order' => 'Only customers who bought this craft can review it.',
+    'reviewed_already' => 'You have reviewed this craft already. You can change your review.',
     'shipping' => 'Shipping',
     'stock_below_zero' => 'The stock can not go below 0. There are :stock now.',
     'too_many_addresses' => 'You have saved too many addresses. Please delete one first.',

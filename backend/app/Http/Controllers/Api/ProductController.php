@@ -9,6 +9,7 @@ use App\Http\Resources\PaginatedCollection;
 use App\Http\Resources\ProductDetailResource;
 use App\Http\Resources\ProductResource;
 use App\Models\Product;
+use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
@@ -19,14 +20,21 @@ class ProductController extends Controller
         return new PaginatedCollection($products, ProductResource::class);
     }
 
-    public function show(string $slug): ProductDetailResource
+    public function show(Request $request, string $slug): ProductDetailResource
     {
         // A hidden craft gives 404, the same as one that doesn't exist
         $product = Product::published()
+            ->withRating()
             ->with(['category', 'images', 'openIdea'])
             ->where('slug', $slug)
             ->firstOrFail();
 
-        return new ProductDetailResource($product);
+        // The website shows the form for a review only to somebody who can send it
+        $user = $request->user();
+        $canReview = $user === null
+            ? null
+            : $product->wasBoughtBy($user) && $user->reviews()->where('product_id', $product->id)->doesntExist();
+
+        return new ProductDetailResource($product, $canReview);
     }
 }

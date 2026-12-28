@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\IdeaStatus;
+use App\Enums\OrderStatus;
 use App\Enums\Origin;
 use App\Models\Concerns\HasTranslations;
 use Database\Factories\ProductFactory;
@@ -47,10 +48,36 @@ class Product extends Model
         return $this->hasOne(ProductIdea::class)->whereNot('status', IdeaStatus::InShop);
     }
 
+    /** @return HasMany<Review, $this> */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /** A cancelled order doesn't count, so nobody can review a craft after getting the money back. */
+    public function wasBoughtBy(User $user): bool
+    {
+        return $user->orders()
+            ->whereIn('status', [OrderStatus::Paid, OrderStatus::Shipped])
+            ->whereRelation('items', 'product_id', $this->id)
+            ->exists();
+    }
+
     /** @return HasMany<StockMovement, $this> */
     public function stockMovements(): HasMany
     {
         return $this->hasMany(StockMovement::class);
+    }
+
+    /**
+     * Adds the average stars and the number of reviews.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function withRating(Builder $query): void
+    {
+        $query->withAvg('reviews', 'rating')->withCount('reviews');
     }
 
     /** @param  Builder<self>  $query */

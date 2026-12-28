@@ -44,6 +44,20 @@ class User extends Authenticatable implements HasLocalePreference, JWTSubject
         return $this->hasMany(Order::class);
     }
 
+    /** @return HasMany<Review, $this> */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /** Such as "H. S." for Hana Sato. */
+    public function initials(): string
+    {
+        return collect(preg_split('/\s+/u', $this->name, flags: PREG_SPLIT_NO_EMPTY) ?: [])
+            ->map(fn (string $word): string => mb_strtoupper(mb_substr($word, 0, 1)).'.')
+            ->implode(' ');
+    }
+
     /** The language of the emails. */
     public function preferredLocale(): string
     {
