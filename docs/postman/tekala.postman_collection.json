@@ -313,6 +313,295 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{locale}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "All categories, in the order of the menu.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('It lists the categories', () => {",
+                  "  pm.response.to.have.status(200)",
+                  "  pm.expect(pm.response.json().data).to.be.an('array')",
+                  "})"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "All products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{locale}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products?page=1&per_page=12",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Starts at 1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "12",
+                  "description": "50 at most"
+                },
+                {
+                  "key": "search",
+                  "value": "bowl",
+                  "description": "Every word must be in the name or description",
+                  "disabled": true
+                },
+                {
+                  "key": "category",
+                  "value": "textiles",
+                  "description": "The slug of a category",
+                  "disabled": true
+                },
+                {
+                  "key": "origin",
+                  "value": "nepal",
+                  "description": "nepal or japan",
+                  "disabled": true
+                },
+                {
+                  "key": "min_price",
+                  "value": "1000",
+                  "description": "Whole yen",
+                  "disabled": true
+                },
+                {
+                  "key": "max_price",
+                  "value": "5000",
+                  "description": "Whole yen",
+                  "disabled": true
+                },
+                {
+                  "key": "in_stock",
+                  "value": "1",
+                  "description": "Leaves out what is sold out",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "price",
+                  "description": "price, -price, created_at or -created_at",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "The first page, newest first. Switch on more parameters to filter.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('It gives one page', () => {",
+                  "  pm.response.to.have.status(200)",
+                  "  pm.expect(pm.response.json().data.length).to.be.at.most(12)",
+                  "  pm.expect(pm.response.json().meta.current_page).to.eql(1)",
+                  "})"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtered products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{locale}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products?origin=nepal&in_stock=1&sort=price",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Starts at 1",
+                  "disabled": true
+                },
+                {
+                  "key": "per_page",
+                  "value": "12",
+                  "description": "50 at most",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "bowl",
+                  "description": "Every word must be in the name or description",
+                  "disabled": true
+                },
+                {
+                  "key": "category",
+                  "value": "textiles",
+                  "description": "The slug of a category",
+                  "disabled": true
+                },
+                {
+                  "key": "origin",
+                  "value": "nepal",
+                  "description": "nepal or japan"
+                },
+                {
+                  "key": "min_price",
+                  "value": "1000",
+                  "description": "Whole yen",
+                  "disabled": true
+                },
+                {
+                  "key": "max_price",
+                  "value": "5000",
+                  "description": "Whole yen",
+                  "disabled": true
+                },
+                {
+                  "key": "in_stock",
+                  "value": "1",
+                  "description": "Leaves out what is sold out"
+                },
+                {
+                  "key": "sort",
+                  "value": "price",
+                  "description": "price, -price, created_at or -created_at"
+                }
+              ]
+            },
+            "description": "Crafts from Nepal that can be bought now, cheapest first.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('It only gives what was asked for', () => {",
+                  "  pm.response.to.have.status(200)",
+                  "  pm.response.json().data.forEach((product) => {",
+                  "    pm.expect(product.origin).to.eql('nepal')",
+                  "    pm.expect(product.stock).to.be.above(0)",
+                  "  })",
+                  "})"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "One product",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "{{locale}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/dhaka-scarf",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "dhaka-scarf"
+              ]
+            },
+            "description": "One craft, with its description and all pictures.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('It shows the craft', () => {",
+                  "  pm.response.to.have.status(200)",
+                  "  pm.expect(pm.response.json().data.description).to.be.a('string')",
+                  "})"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

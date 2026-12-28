@@ -18,5 +18,7 @@ class DatabaseSeeder extends Seeder
         // Demo accounts for development. Both have the password "password".
         User::factory()->create(['name' => 'Hana Sato', 'email' => 'customer@example.com']);
         User::factory()->admin()->create(['name' => 'Tekala Admin', 'email' => 'admin@example.com']);
+
+        $this->call(ProductSeeder::class);
     }
 }

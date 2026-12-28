@@ -93,6 +93,36 @@ A wrong email and a wrong password give the same 422 error, so that a stranger c
 
 A mobile app would get the refresh token in the answer instead of a cookie, and keep it in the phone's secure storage.
 
+## Products
+
+`GET /products` takes these parameters. All are optional, and they work together. A wrong value gives a 422 error.
+
+| Parameter | Notes |
+|---|---|
+| `search` | Every word must be in the name or description, in either language |
+| `category` | The slug of a category |
+| `origin` | `nepal` or `japan` |
+| `min_price`, `max_price` | Whole yen |
+| `in_stock` | `1` leaves out what is sold out |
+| `sort` | `price`, `-price`, `created_at` or `-created_at`. Newest first without it |
+
+Each craft in the list looks like this. `image` is `null` when there is no picture.
+
+```json
+{
+  "id": 1,
+  "slug": "dhaka-scarf",
+  "name": "Dhaka scarf",
+  "origin": "nepal",
+  "price": 4800,
+  "stock": 8,
+  "category": { "slug": "textiles", "name": "Textiles" },
+  "image": { "url": "https://.../dhaka-scarf.jpg", "alt": "A folded scarf" }
+}
+```
+
+`GET /products/{slug}` adds `description` and `images`. A hidden craft gives 404.
+
 ## Requests
 
 ### Everybody
