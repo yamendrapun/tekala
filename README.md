@@ -6,9 +6,12 @@ A demo online shop for handmade crafts from Nepal and Japan, in English and Japa
 
 > The project is being planned. There is no code to run yet.
 
+- [Architecture](docs/architecture.md)
 - [Database design](docs/database.md)
 - [Screens](docs/screens.md)
 
 ## Planned tools
 
-Laravel 13, React 19, TypeScript, Inertia, Tailwind CSS, MySQL and Docker.
+- **Backend:** Laravel 13 API with Sanctum, MySQL
+- **Frontend:** React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS
+- Docker for everything
