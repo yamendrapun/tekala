@@ -1,19 +1,6 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
-import { createMemoryRouter, RouterProvider } from 'react-router'
+import { screen } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
-import { routes } from './routes'
-
-function open(address: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [address] })
-  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-
-  render(
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>,
-  )
-}
+import { open } from './test-utils'
 
 test('the home page says that the API works', async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ data: { name: 'Tekala', status: 'ok' } })))
