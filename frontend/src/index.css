@@ -35,6 +35,11 @@
   }
 }
 
+/* For something that can't be undone */
+@utility button-danger {
+  @apply rounded-lg border border-red-800 bg-white px-6 py-3 text-center font-semibold text-red-800 hover:bg-red-50 aria-disabled:opacity-60;
+}
+
 /* A woven pattern for Nepal and waves for Japan. Also shown when a craft has no photo. */
 @utility pattern-nepal {
   background: url('./assets/nepal.svg');

@@ -32,7 +32,7 @@ test('a visitor logs in and comes back to the page they wanted', async () => {
   await fillIn('Password', 'secret-word')
   await userEvent.click(screen.getByRole('button', { name: 'Log in' }))
 
-  expect(await screen.findByText('hana@example.com')).toBeTruthy()
+  expect(await screen.findByText('Now: hana@example.com')).toBeTruthy()
   expect(router.state.location).toMatchObject({ pathname: '/account', search: '?from=mail' })
 })
 
@@ -71,7 +71,7 @@ test('a customer is still logged in after a reload', async () => {
 
   open('/account')
 
-  expect(await screen.findByText('Hana Sato')).toBeTruthy()
+  expect(await screen.findByDisplayValue('Hana Sato')).toBeTruthy()
 })
 
 test('a visitor without a login does not ask for a new token', async () => {
@@ -93,7 +93,7 @@ test('an access token that is too old is replaced without the customer noticing'
 
   await userEvent.click(screen.getByRole('button', { name: 'Log in' }))
 
-  expect(await screen.findByText('Hana Sato')).toBeTruthy()
+  expect(await screen.findByDisplayValue('Hana Sato')).toBeTruthy()
   expect(requests).toEqual(['POST /auth/login', 'GET /me', 'POST /auth/refresh', 'GET /me'])
 })
 

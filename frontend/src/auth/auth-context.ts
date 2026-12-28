@@ -9,6 +9,8 @@ export type Auth = {
   logIn: (form: unknown) => Promise<void>
   register: (form: unknown) => Promise<void>
   logOut: () => Promise<void>
+  /** For when the API has ended the login already, for example with the account */
+  leave: () => void
 }
 
 export const AuthContext = createContext<Auth | null>(null)

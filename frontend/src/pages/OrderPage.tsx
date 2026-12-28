@@ -1,10 +1,11 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
-import { useParams, useSearchParams } from 'react-router'
+import { Link, useParams, useSearchParams } from 'react-router'
 import { Totals } from '../cart/Totals'
+import { ConfirmButton } from '../components/ConfirmButton'
 import { ErrorNote } from '../components/ErrorNote'
 import { LoadError } from '../components/LoadError'
-import { ApiError } from '../lib/api'
+import { api, ApiError } from '../lib/api'
 import { useApi } from '../lib/useApi'
 import { usePageTitle } from '../lib/usePageTitle'
 import { AddressText } from '../orders/AddressText'
@@ -50,7 +51,15 @@ function Details({ order, isBackFromPayment, isWaiting }: Props) {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <p className="text-stone-700">{text.order(order.number)}</p>
+      <p className="text-stone-700">
+        <Link to="/orders" className="underline">
+          {text.myOrders}
+        </Link>
+        <span aria-hidden className="mx-2">
+          /
+        </span>
+        {text.order(order.number)}
+      </p>
 
       {/* Read out when the payment arrives */}
       <div role="status">
@@ -63,6 +72,7 @@ function Details({ order, isBackFromPayment, isWaiting }: Props) {
           <>
             <h1 className="mt-1 text-3xl font-bold">{text.orderStatus[order.status]}</h1>
             {order.status === 'paid' && <p className="mt-3">{text.paidNote}</p>}
+            {order.refunded_at && <p className="mt-3">{text.refundedNote}</p>}
           </>
         )}
       </div>
@@ -95,7 +105,18 @@ function Details({ order, isBackFromPayment, isWaiting }: Props) {
 function PayNow({ order }: { order: Order }) {
   const text = useText()
   const locale = useLocale()
+  const queryClient = useQueryClient()
   const payment = useMutation({ mutationFn: () => paymentPage(order.number), onSuccess: leaveTo })
+
+  async function cancel() {
+    try {
+      await api(`/orders/${order.number}/cancel`, { method: 'POST' })
+    } finally {
+      // Also when it failed: the order may just have been paid. The crafts are back in the shop, too.
+      await queryClient.invalidateQueries()
+    }
+  }
+
   const until = new Date(order.expires_at).toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' })
 
   return (
@@ -111,6 +132,12 @@ function PayNow({ order }: { order: Order }) {
       >
         {payment.isPending ? text.pleaseWait : text.payNow}
       </button>
+      <ConfirmButton
+        label={text.cancelOrder}
+        question={text.reallyCancelOrder}
+        yes={text.yesCancel}
+        onConfirm={cancel}
+      />
     </div>
   )
 }

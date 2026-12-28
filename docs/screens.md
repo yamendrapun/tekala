@@ -16,6 +16,8 @@ The sketches are made in [screens.html](screens.html).
 - **The cart is saved in the browser, with only ids and quantities.** Names, prices and stock always come from the API, so an old cart never shows an old price.
 - **After ordering, the customer goes to the order first and then to the payment page.** The back button of the payment page leads to the order, where "Pay now" is waiting.
 - **The "thank you" page asks the API if the order is paid.** The address of the page alone proves nothing.
+- **Cancelling an order and removing an address ask once more, right where the button was.** The keyboard starts at "No".
+- **Email, password and deleting the account are closed at first.** They are rare, and each one needs the current password.
 - **Visitors can fill the cart, but need an account to order.** This keeps orders, reviews and votes with one person.
 - **An unpaid order has a "Pay now" button.** Closing the payment page by mistake doesn't lose the order.
 - **The checkout says that it is a demo.** Nobody should think that they are really buying something.
