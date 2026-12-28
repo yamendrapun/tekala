@@ -21,6 +21,7 @@ class ListProducts
         return Product::query()
             ->unless($includeHidden, fn (Builder $query) => $query->where('is_published', true))
             ->when(isset($filters['is_published']), fn (Builder $query) => $query->where('is_published', (bool) $filters['is_published']))
+            ->withRating()
             ->with(['category', 'images'])
             ->when($filters['category'] ?? null, fn (Builder $query, string $slug) => $query->whereRelation('category', 'slug', $slug))
             ->when($filters['origin'] ?? null, fn (Builder $query, string $origin) => $query->where('origin', $origin))

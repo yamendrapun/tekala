@@ -95,7 +95,7 @@ The history of every change in stock, so that a wrong number can be explained.
 | rating | 1 to 5 | |
 | comment | long text, optional | |
 
-Only customers who bought the product can review it.
+Only customers with a paid or shipped order of the product can review it. The average is worked out when it is needed and not stored, so it can't be wrong.
 
 ## Orders
 

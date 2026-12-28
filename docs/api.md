@@ -106,7 +106,7 @@ A mobile app would get the refresh token in the answer instead of a cookie, and 
 | `in_stock` | `1` leaves out what is sold out |
 | `sort` | `price`, `-price`, `created_at` or `-created_at`. Newest first without it |
 
-Each craft in the list looks like this. `image` is `null` when there is no picture.
+Each craft in the list looks like this. `image` is `null` when there is no picture, and `rating` is `null` until somebody writes a review.
 
 ```json
 {
@@ -116,12 +116,14 @@ Each craft in the list looks like this. `image` is `null` when there is no pictu
   "origin": "nepal",
   "price": 4800,
   "stock": 8,
+  "rating": 4.5,
+  "reviews_count": 12,
   "category": { "slug": "textiles", "name": "Textiles" },
   "image": { "url": "https://.../dhaka-scarf.jpg", "alt": "A folded scarf" }
 }
 ```
 
-`GET /products/{slug}` adds `description`, `images` and `product_idea_id`, the vote to bring the craft back, or `null`. A hidden craft gives 404.
+`GET /products/{slug}` adds `description`, `images` and `product_idea_id`, the vote to bring the craft back, or `null`. `can_review` says if this customer can write a review now, and is `null` for a visitor. A hidden craft gives 404.
 
 ## Cart
 
@@ -164,6 +166,27 @@ A visit to the "thank you" page proves nothing, because anybody can open that ad
 Before an order is cancelled, the API closes its payment page at Stripe. If the customer has paid in the same moment, the order becomes `paid` and is not cancelled. If Stripe can't be reached, the order stays as it is and the shop tries again a minute later, so nobody can pay for a cancelled order.
 
 The answer is 409 when the order can't be paid any more, and 503 when Stripe can't be reached.
+
+## Reviews
+
+`GET /products/{slug}/reviews` shows the newest reviews first. `?rating=5` shows only those with five stars.
+
+```json
+{
+  "id": 1,
+  "rating": 5,
+  "comment": "Light and warm.",
+  "author": "H. S.",
+  "is_mine": false,
+  "created_at": "2026-12-28T12:00:00Z"
+}
+```
+
+Everybody can read reviews, so `author` has only the initials.
+
+`POST /products/{slug}/reviews` takes a `rating` from 1 to 5 and an optional `comment` of up to 1000 characters. The customer must have an order with this craft that is `paid` or `shipped`. Without one, or after a first review, the answer is 409.
+
+Customers can change or delete their own review. The admin can delete any review, but not change it, because nobody should put words in a customer's mouth.
 
 ## Voting
 
@@ -284,7 +307,7 @@ All start with `/admin` and need an admin account.
 | `GET /admin/orders`, `GET /admin/orders/{number}` | All orders |
 | `POST /admin/orders/{number}/ship`, `POST /admin/orders/{number}/cancel` | Send an order, or cancel it and give the money back |
 | `/admin/product-ideas`, `/admin/product-ideas/{id}` | List with votes, show, create, change and delete |
-| `GET /admin/reviews`, `DELETE /admin/reviews/{id}` | Reviews |
+| `GET /admin/reviews`, `DELETE /admin/reviews/{id}` | All reviews, with `?rating=`, and delete one |
 
 ### Stripe
 

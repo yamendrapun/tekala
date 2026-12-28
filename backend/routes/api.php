@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ProductIdeaController;
+use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\StatusController;
 use App\Http\Controllers\Api\StripeWebhookController;
 use App\Http\Middleware\EnsureAdmin;
@@ -20,6 +21,7 @@ Route::get('status', StatusController::class);
 Route::get('categories', [CategoryController::class, 'index']);
 Route::get('products', [ProductController::class, 'index']);
 Route::get('products/{slug}', [ProductController::class, 'show']);
+Route::get('products/{slug}/reviews', [ReviewController::class, 'index']);
 Route::get('product-ideas', [ProductIdeaController::class, 'index']);
 Route::post('cart/quote', [CartController::class, 'quote']);
 
@@ -47,6 +49,10 @@ Route::middleware('auth')->group(function (): void {
         Route::post('{number}/payment', 'pay');
         Route::post('{number}/cancel', 'cancel');
     });
+
+    Route::post('products/{slug}/reviews', [ReviewController::class, 'store']);
+    Route::patch('reviews/{id}', [ReviewController::class, 'update'])->whereNumber('id');
+    Route::delete('reviews/{id}', [ReviewController::class, 'destroy'])->whereNumber('id');
 
     Route::put('product-ideas/{id}/vote', [ProductIdeaController::class, 'vote'])->whereNumber('id');
     Route::delete('product-ideas/{id}/vote', [ProductIdeaController::class, 'unvote'])->whereNumber('id');
@@ -80,6 +86,9 @@ Route::middleware('auth')->group(function (): void {
             Route::post('{number}/ship', 'ship');
             Route::post('{number}/cancel', 'cancel');
         });
+
+        Route::get('reviews', [Admin\ReviewController::class, 'index']);
+        Route::delete('reviews/{id}', [Admin\ReviewController::class, 'destroy'])->whereNumber('id');
 
         Route::prefix('product-ideas')->controller(Admin\ProductIdeaController::class)->group(function (): void {
             Route::get('', 'index');

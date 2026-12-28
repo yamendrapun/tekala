@@ -19,6 +19,9 @@ class ProductResource extends JsonResource
             'origin' => $this->origin,
             'price' => $this->price,
             'stock' => $this->stock,
+            // Left out of the cart, which doesn't show them. null while nobody has written a review
+            'rating' => $this->whenAggregated('reviews', 'rating', 'avg', fn (mixed $average): float => round((float) $average, 1)),
+            'reviews_count' => $this->whenCounted('reviews'),
             'category' => new CategoryResource($this->category),
             'image' => ProductImageResource::make($this->images->first()),
         ];
