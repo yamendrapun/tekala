@@ -7,6 +7,7 @@
 return [
     'array' => ':attributeの形式が正しくありません。',
     'boolean' => ':attributeは0か1で指定してください。',
+    'current_password' => 'パスワードが正しくありません。',
     'distinct' => '同じ:attributeが2回入っています。',
     'email' => '正しい:attributeを入力してください。',
     'enum' => '選択した:attributeは正しくありません。',
@@ -37,6 +38,7 @@ return [
         'category_id' => 'カテゴリー',
         'change' => '増減数',
         'city' => '市区町村',
+        'current_password' => '現在のパスワード',
         'description_en' => '説明（英語）',
         'description_ja' => '説明（日本語）',
         'comment' => 'コメント',
@@ -48,6 +50,7 @@ return [
         'items.*.quantity' => '数量',
         'line1' => '番地',
         'line2' => '建物名・部屋番号',
+        'locale' => '言語',
         'max_price' => '最高価格',
         'min_price' => '最低価格',
         'name' => 'お名前',
@@ -69,6 +72,7 @@ return [
         'slug' => 'URL用の名前',
         'sort' => '並び順',
         'status' => '状態',
+        'token' => 'リンク',
         'total' => '合計金額',
     ],
 ];

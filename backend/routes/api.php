@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\PasswordController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ProductIdeaController;
 use App\Http\Controllers\Api\ReviewController;
@@ -32,8 +33,15 @@ Route::prefix('auth')->controller(AuthController::class)->group(function (): voi
     Route::post('logout', 'logout');
 });
 
+Route::prefix('auth')->controller(PasswordController::class)->middleware('throttle:password')->group(function (): void {
+    Route::post('forgot-password', 'forgot');
+    Route::post('reset-password', 'reset');
+});
+
 Route::middleware('auth')->group(function (): void {
     Route::get('me', [MeController::class, 'show']);
+    Route::patch('me', [MeController::class, 'update'])->middleware('throttle:password');
+    Route::delete('me', [MeController::class, 'destroy'])->middleware('throttle:password');
 
     Route::prefix('addresses')->controller(AddressController::class)->group(function (): void {
         Route::get('', 'index');

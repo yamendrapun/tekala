@@ -10,6 +10,7 @@ use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\UserResource;
 use App\Models\RefreshToken;
 use App\Models\User;
+use App\Support\RefreshCookie;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -17,12 +18,9 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use PHPOpenSourceSaver\JWTAuth\JWTAuth;
-use Symfony\Component\HttpFoundation\Cookie;
 
 class AuthController extends Controller
 {
-    private const string REFRESH_COOKIE = 'refresh_token';
-
     public function __construct(
         private readonly IssueRefreshToken $issueRefreshToken,
         private readonly JWTAuth $jwt,
@@ -55,7 +53,7 @@ class AuthController extends Controller
 
     public function refresh(Request $request, RotateRefreshToken $rotateRefreshToken): JsonResponse
     {
-        $result = $rotateRefreshToken->handle($this->refreshTokenFrom($request));
+        $result = $rotateRefreshToken->handle(RefreshCookie::read($request));
 
         if ($result === null) {
             throw new AuthenticationException;
@@ -69,7 +67,7 @@ class AuthController extends Controller
      */
     public function logout(Request $request): Response
     {
-        $token = RefreshToken::firstWhere('token_hash', RefreshToken::hash($this->refreshTokenFrom($request)));
+        $token = RefreshToken::firstWhere('token_hash', RefreshToken::hash(RefreshCookie::read($request)));
 
         if ($token !== null) {
             RefreshToken::query()->where('family', $token->family)->delete();
@@ -79,7 +77,7 @@ class AuthController extends Controller
             auth()->logout();
         }
 
-        return response()->noContent()->withCookie($this->refreshCookie('', expired: true));
+        return response()->noContent()->withCookie(RefreshCookie::expired());
     }
 
     private function loggedIn(User $user, string $refreshToken, int $status = 200): JsonResponse
@@ -91,28 +89,7 @@ class AuthController extends Controller
                 'token_type' => 'Bearer',
                 'expires_in' => config()->integer('jwt.ttl') * 60,
             ],
-        ], $status)->withCookie($this->refreshCookie($refreshToken));
-    }
-
-    private function refreshTokenFrom(Request $request): string
-    {
-        $token = $request->cookie(self::REFRESH_COOKIE);
-
-        // Somebody can send a list instead of a text
-        return is_string($token) ? $token : '';
-    }
-
-    private function refreshCookie(string $token, bool $expired = false): Cookie
-    {
-        return Cookie::create(self::REFRESH_COOKIE)
-            ->withValue($token)
-            ->withExpires($expired ? 1 : now()->addDays(config()->integer('jwt.refresh_days')))
-            // Only sent to these requests, and never by a form on another website
-            ->withPath('/api/v1/auth')
-            ->withSameSite(Cookie::SAMESITE_STRICT)
-            ->withHttpOnly()
-            // A developer's computer has no HTTPS
-            ->withSecure(! app()->isLocal());
+        ], $status)->withCookie(RefreshCookie::make($refreshToken));
     }
 
     private function unusableHash(): string
