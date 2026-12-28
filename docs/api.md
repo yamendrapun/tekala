@@ -1,0 +1,144 @@
+# API design
+
+Base address: `/api/v1`. Everything is JSON.
+
+## Rules
+
+| Topic | Rule |
+|---|---|
+| Names | Plural nouns, such as `/products`. The method says what happens: `GET` reads, `POST` creates, `PATCH` changes, `DELETE` removes |
+| One item | `{ "data": { ... } }` |
+| A list | `{ "data": [ ... ], "links": { ... }, "meta": { ... } }`. See [Pagination](#pagination) |
+| Filters | `?origin=nepal&category=paper&min_price=1000&in_stock=1&search=bowl` |
+| Sorting | `?sort=price`, or `?sort=-price` for highest first |
+| Language | The header `Accept-Language: en` or `ja`. English if it is missing |
+| Money | Whole yen with tax, as a number: `4800` |
+| Times | ISO 8601 in UTC: `2026-12-28T12:00:00Z` |
+| Limits | 60 requests a minute. Login and other sensitive requests have a lower limit |
+
+### Pagination
+
+Every list that can grow is sent in pages: products, reviews, orders, product ideas and all admin lists. Only categories and a customer's addresses come all at once, because there are only a few.
+
+| Parameter | Notes |
+|---|---|
+| `page` | Starts at 1 |
+| `per_page` | 12 by default, 50 at most, so that nobody can ask for the whole database |
+
+```json
+{
+  "data": [],
+  "links": { "first": "...?page=1", "last": "...?page=2", "prev": null, "next": "...?page=2" },
+  "meta": { "current_page": 1, "last_page": 2, "per_page": 12, "total": 24 }
+}
+```
+
+The links keep the filters and the sorting. A page after the last one gives an empty `data`, not an error.
+
+### Errors
+
+Every error has a `message` in the customer's language. Errors in a form also say which field is wrong.
+
+```json
+{
+  "message": "The email field is required.",
+  "errors": { "email": ["The email field is required."] }
+}
+```
+
+| Code | Meaning |
+|---|---|
+| 401 | Not logged in, or the access token is too old |
+| 403 | Logged in, but not allowed |
+| 404 | Doesn't exist, or belongs to another customer |
+| 409 | Not possible any more, such as a craft that has just sold out |
+| 422 | Something in the request is wrong |
+| 429 | Too many requests |
+
+Another customer's order gives 404 and not 403, so that nobody can find out which orders exist.
+
+## Login with JWT
+
+There are two tokens:
+
+| | Access token | Refresh token |
+|---|---|---|
+| What it is | A JWT | A long random text |
+| Works for | 15 minutes | 14 days |
+| Sent in | The header `Authorization: Bearer ...` | An `HttpOnly` cookie, only to `/api/v1/auth` |
+| Kept by the website in | Memory, never `localStorage` | The cookie, which JavaScript can't read |
+| Kept by the server | No | Yes, but only its hash |
+
+1. Login gives both tokens.
+2. When the access token is too old, the website asks `/auth/refresh` for a new one. The customer doesn't notice.
+3. Each refresh token works once and is replaced by a new one. If an old one is used again, somebody may have stolen it, so that login is ended on every device that shares it.
+4. Logout deletes the refresh token and blocks the access token.
+
+**Why two tokens?** A JWT is hard to take back once it has been given out. It is therefore short-lived, and the refresh token, which the server can delete at any time, keeps the customer logged in.
+
+A mobile app would get the refresh token in the answer instead of a cookie, and keep it in the phone's secure storage.
+
+## Requests
+
+### Everybody
+
+| Request | What it does |
+|---|---|
+| `GET /status` | Shows if the API works |
+| `GET /categories` | All categories |
+| `GET /products` | Crafts, with filters, search and sorting |
+| `GET /products/{slug}` | One craft |
+| `GET /products/{slug}/reviews` | Its reviews |
+| `POST /cart/quote` | Prices, shipping, tax and stock for the cart on the device |
+| `GET /product-ideas` | Crafts to vote for |
+
+### Account
+
+| Request | What it does |
+|---|---|
+| `POST /auth/register` | Create an account |
+| `POST /auth/login` | Log in |
+| `POST /auth/refresh` | Get a new access token |
+| `POST /auth/logout` | Log out |
+| `POST /auth/forgot-password`, `POST /auth/reset-password` | Choose a new password |
+| `GET /me`, `PATCH /me`, `DELETE /me` | Own account |
+
+### Customers
+
+| Request | What it does |
+|---|---|
+| `GET /addresses`, `POST /addresses`, `PATCH /addresses/{id}`, `DELETE /addresses/{id}` | Own addresses |
+| `GET /orders`, `GET /orders/{number}` | Own orders |
+| `POST /orders` | Place an order |
+| `POST /orders/{number}/payment` | Get the Stripe payment page |
+| `POST /orders/{number}/cancel` | Cancel an unpaid order |
+| `POST /products/{slug}/reviews` | Review a craft they bought |
+| `PATCH /reviews/{id}`, `DELETE /reviews/{id}` | Own reviews |
+| `PUT /product-ideas/{id}/vote`, `DELETE /product-ideas/{id}/vote` | Vote, or take the vote back |
+
+Voting is `PUT` because sending it twice gives the same result as sending it once.
+
+### Admin
+
+All start with `/admin` and need an admin account.
+
+| Request | What it does |
+|---|---|
+| `GET /admin/overview` | Sales and what needs attention |
+| `/admin/categories`, `/admin/products` | List, create, change and delete |
+| `POST /admin/products/{id}/images`, `DELETE /admin/images/{id}` | Pictures |
+| `GET /admin/products/{id}/stock`, `POST /admin/products/{id}/stock` | Stock history, or a change by hand |
+| `GET /admin/orders`, `GET /admin/orders/{number}` | All orders |
+| `POST /admin/orders/{number}/ship`, `POST /admin/orders/{number}/cancel` | Move an order on |
+| `/admin/product-ideas` | List with votes, create, change and delete |
+| `GET /admin/reviews`, `DELETE /admin/reviews/{id}` | Reviews |
+
+### Stripe
+
+| Request | What it does |
+|---|---|
+| `POST /stripe/webhook` | Stripe reports a payment. Refused without Stripe's signature |
+
+## Testing with Postman
+
+Import both files from [docs/postman](postman) and choose the environment **Tekala local**.

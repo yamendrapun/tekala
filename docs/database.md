@@ -4,6 +4,7 @@
 
 ```mermaid
 erDiagram
+    users ||--o{ refresh_tokens : "stays logged in with"
     users ||--o{ addresses : saves
     users |o--o{ orders : places
     users ||--o{ reviews : writes
@@ -31,6 +32,18 @@ Laravel's own table for accounts, with two more columns.
 |---|---|---|
 | is_admin | boolean | No by default. Never set from a form. |
 | locale | `en` or `ja` | The language of the emails |
+
+### refresh_tokens
+
+Keeps customers logged in. See [Login with JWT](api.md#login-with-jwt).
+
+| Column | Type | Notes |
+|---|---|---|
+| user_id | link | Deleted with the account |
+| family | text | The same for all tokens that come from one login |
+| token_hash | text, unique | Never the token itself |
+| expires_at | time | |
+| used_at | time, optional | A used token must not work again |
 
 ### categories
 

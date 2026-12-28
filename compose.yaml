@@ -1,0 +1,72 @@
+# For local development only. The passwords here protect nothing but local test data.
+name: tekala
+
+services:
+    # The website. It passes /api and /storage on to the api service.
+    web:
+        image: node:24-alpine
+        working_dir: /app
+        command: sh -c "npm install --no-audit --no-fund && npm run dev -- --host --port 8110"
+        ports:
+            - "127.0.0.1:8110:8110"
+        environment:
+            API_URL: http://api
+        volumes:
+            - ./frontend:/app
+            - node_modules:/app/node_modules
+        depends_on:
+            - api
+
+    # The Laravel API. It has its own port for Postman.
+    api:
+        build: docker
+        ports:
+            - "127.0.0.1:8111:80"
+        environment:
+            # Slows PHP down, so it is off until you set XDEBUG_MODE=debug in a .env file next to this one
+            XDEBUG_MODE: ${XDEBUG_MODE:-off}
+        volumes:
+            - ./backend:/var/www/html
+        depends_on:
+            db:
+                condition: service_healthy
+
+    db:
+        image: mysql:9.7
+        environment:
+            MYSQL_DATABASE: tekala
+            MYSQL_USER: tekala
+            MYSQL_PASSWORD: local-only
+            MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+        # Port 3309, because MySQL on your computer usually has 3306
+        ports:
+            - "127.0.0.1:3309:3306"
+        volumes:
+            - database:/var/lib/mysql
+            - ./docker/mysql/create-testing-database.sql:/docker-entrypoint-initdb.d/create-testing-database.sql:ro
+        healthcheck:
+            test: mysql -h 127.0.0.1 -u tekala -plocal-only -e "SELECT 1" tekala
+            interval: 3s
+            retries: 40
+
+    # Catches every email the app sends
+    mailpit:
+        image: axllent/mailpit:v1.35.1
+        ports:
+            - "127.0.0.1:8028:8025"
+
+    # Optional, to look at the database. Only starts when asked for by name.
+    phpmyadmin:
+        image: phpmyadmin:5
+        profiles: [tools]
+        ports:
+            - "127.0.0.1:8112:80"
+        environment:
+            PMA_HOST: db
+        depends_on:
+            db:
+                condition: service_healthy
+
+volumes:
+    database:
+    node_modules:
