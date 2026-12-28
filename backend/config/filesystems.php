@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Would answer for missing pictures too, because both use /storage
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],
@@ -43,7 +44,8 @@ return [
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
-            'throw' => false,
+            // A picture that can't be saved must not look like a success
+            'throw' => true,
             'report' => false,
         ],
 

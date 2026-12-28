@@ -16,6 +16,9 @@ return [
 
     'max_addresses' => 10,
 
+    // For one craft
+    'max_images' => 8,
+
     // The admin is told when this many or fewer are left
     'low_stock' => 3,
 

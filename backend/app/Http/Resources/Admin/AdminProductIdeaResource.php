@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Admin;
 
 use App\Models\ProductIdea;
+use App\Services\PictureStore;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -24,6 +25,7 @@ class AdminProductIdeaResource extends JsonResource
             'description_en' => $this->description_en,
             'description_ja' => $this->description_ja,
             'origin' => $this->origin,
+            'image' => $this->image_path === null ? null : PictureStore::urls($this->image_path),
             'status' => $this->status,
             'votes_count' => $this->votes_count,
             'created_at' => $this->created_at?->toIso8601ZuluString(),

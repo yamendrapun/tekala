@@ -2,7 +2,6 @@
 
 namespace App\Http\Resources\Admin;
 
-use App\Http\Resources\ProductImageResource;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -29,7 +28,7 @@ class AdminProductResource extends JsonResource
             'stock' => $this->stock,
             'is_published' => $this->is_published,
             'category' => new AdminCategoryResource($this->category),
-            'images' => ProductImageResource::collection($this->images),
+            'images' => AdminProductImageResource::collection($this->images),
             'created_at' => $this->created_at?->toIso8601ZuluString(),
             'updated_at' => $this->updated_at?->toIso8601ZuluString(),
         ];

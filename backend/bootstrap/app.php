@@ -15,8 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         apiPrefix: 'api/v1',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // For all addresses, so that a 404 is in the right language too
-        $middleware->append(SetLocale::class);
+        // For all addresses, so that a 404 is in the right language too. First, because Laravel
+        // refuses a file that is too large before anything else.
+        $middleware->prepend(SetLocale::class);
         $middleware->throttleApi();
         // There is no login page to send anybody to
         $middleware->redirectGuestsTo(fn (): null => null);

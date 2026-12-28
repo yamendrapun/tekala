@@ -22,7 +22,11 @@ class ShowProductTest extends TestCase
         $this->getJson('/api/v1/products/scarf')
             ->assertOk()
             ->assertJsonPath('data.description', 'Woven by hand.')
-            ->assertJsonPath('data.images', [['url' => config('app.url').'/storage/products/scarf.jpg', 'alt' => 'A scarf']]);
+            ->assertJsonPath('data.images', [[
+                'url' => config('app.url').'/storage/products/scarf.jpg',
+                'small_url' => config('app.url').'/storage/products/scarf-small.jpg',
+                'alt' => 'A scarf',
+            ]]);
 
         $this->getJson('/api/v1/products/scarf', ['Accept-Language' => 'ja'])
             ->assertJsonPath('data.description', '手織りです。')

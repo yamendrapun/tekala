@@ -133,7 +133,7 @@ Each craft in the list looks like this. `image` is `null` when there is no pictu
   "rating": 4.5,
   "reviews_count": 12,
   "category": { "slug": "textiles", "name": "Textiles" },
-  "image": { "url": "https://.../dhaka-scarf.jpg", "alt": "A folded scarf" }
+  "image": { "url": "https://.../01k….webp", "small_url": "https://.../01k…-small.webp", "alt": "A folded scarf" }
 }
 ```
 
@@ -263,6 +263,16 @@ Everybody who voted then gets one email. The craft must be visible and in stock,
 
 **Overview.** `GET /admin/overview` has the `sales` of today and of the last 30 days without refunded orders, the number of `orders_to_ship`, and up to 10 crafts with `low_stock`, which means 3 or fewer. A day starts at midnight in Japan.
 
+## Pictures
+
+The admin sends a picture as a form (`multipart/form-data`) with the file in `image`, and for a craft also `alt_en` and `alt_ja`. These describe the picture for people who can't see it.
+
+- JPEG, PNG or WebP, up to 10 MB, with 400 to 6000 pixels on each side. The API looks into the file and doesn't trust its name.
+- Every picture is drawn again and saved as WebP in two sizes: `url` with up to 1600 pixels and `small_url` with up to 600, for lists. This also removes hidden data, such as the place where a phone took the photo.
+- A craft has up to 8 pictures. The one with `position` 1 is the main picture. `PATCH /admin/images/{id}` with a new `position` moves the others.
+- An idea has one picture. A new one replaces it.
+- A new picture always gets a new file name, so browsers never show an old one.
+
 ## Addresses
 
 The shop only ships inside Japan. `prefecture` is the Japanese name, such as `東京都`. `phone` and `postal_code` may be written with or without hyphens and in wide digits. A customer can save 10 addresses.
@@ -316,11 +326,13 @@ All start with `/admin` and need an admin account.
 | `GET /admin/overview` | Sales and what needs attention |
 | `/admin/categories`, `/admin/categories/{id}` | List, create, change and delete |
 | `/admin/products`, `/admin/products/{id}` | List, show, create, change and delete |
-| `POST /admin/products/{id}/images`, `DELETE /admin/images/{id}` | Pictures |
+| `POST /admin/products/{id}/images` | Add a picture |
+| `PATCH /admin/images/{id}`, `DELETE /admin/images/{id}` | Change its text or position, or delete it |
 | `GET /admin/products/{id}/stock`, `POST /admin/products/{id}/stock` | Stock history, or a change by hand |
 | `GET /admin/orders`, `GET /admin/orders/{number}` | All orders |
 | `POST /admin/orders/{number}/ship`, `POST /admin/orders/{number}/cancel` | Send an order, or cancel it and give the money back |
 | `/admin/product-ideas`, `/admin/product-ideas/{id}` | List with votes, show, create, change and delete |
+| `POST /admin/product-ideas/{id}/image`, `DELETE /admin/product-ideas/{id}/image` | Set, replace or delete the picture of an idea |
 | `GET /admin/reviews`, `DELETE /admin/reviews/{id}` | All reviews, with `?rating=`, and delete one |
 
 ### Stripe

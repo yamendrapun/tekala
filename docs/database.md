@@ -71,9 +71,9 @@ Keeps customers logged in. See [Login with JWT](api.md#login-with-jwt).
 | Column | Type | Notes |
 |---|---|---|
 | product_id | link | Deleted with the product |
-| path | text | |
+| path | text | The large file. The small one has the same name with `-small` |
 | alt_en, alt_ja | text | Describes the picture for people who can't see it |
-| position | number | The first one is the main picture |
+| position | number, 1 or more | The first one is the main picture |
 
 ### stock_movements
 
@@ -148,7 +148,7 @@ Products that customers can vote for. Only the admin adds them.
 | name_en, name_ja | text | |
 | description_en, description_ja | long text | |
 | origin | `nepal` or `japan` | |
-| image_path | text, optional | Not there yet. It comes with the pictures |
+| image_path | text, optional | One picture, saved in the same way as the pictures of products |
 | status | `open`, `planned` or `in_shop` | Votes are only possible while it is `open` or `planned` |
 
 ### votes
