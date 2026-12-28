@@ -148,7 +148,7 @@ Products that customers can vote for. Only the admin adds them.
 | name_en, name_ja | text | |
 | description_en, description_ja | long text | |
 | origin | `nepal` or `japan` | |
-| image_path | text, optional | |
+| image_path | text, optional | Not there yet. It comes with the pictures |
 | status | `open`, `planned` or `in_shop` | Votes are only possible while it is `open` or `planned` |
 
 ### votes

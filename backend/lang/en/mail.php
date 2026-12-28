@@ -3,6 +3,13 @@
 return [
     'craft' => 'Craft',
     'demo' => 'Tekala is a demo shop. No real money was taken and nothing will be sent.',
+    'idea_arrived' => [
+        'see_craft' => 'See the craft',
+        'subject' => ':name is in the shop',
+        'text' => 'You voted for ":name", and now it is in our shop. There are only a few, so have a look soon.',
+        'title' => 'Your vote counted',
+        'why' => 'You get this email once, because you voted for this craft.',
+    ],
     'order_paid' => [
         'subject' => 'Thank you for your order :number',
         'text' => 'We have received the payment for your order :number.',

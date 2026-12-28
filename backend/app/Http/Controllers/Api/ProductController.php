@@ -23,7 +23,7 @@ class ProductController extends Controller
     {
         // A hidden craft gives 404, the same as one that doesn't exist
         $product = Product::published()
-            ->with(['category', 'images'])
+            ->with(['category', 'images', 'openIdea'])
             ->where('slug', $slug)
             ->firstOrFail();
 

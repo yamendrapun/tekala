@@ -19,6 +19,6 @@ class DatabaseSeeder extends Seeder
         User::factory()->create(['name' => 'Hana Sato', 'email' => 'customer@example.com']);
         User::factory()->admin()->create(['name' => 'Tekala Admin', 'email' => 'admin@example.com']);
 
-        $this->call(ProductSeeder::class);
+        $this->call([ProductSeeder::class, ProductIdeaSeeder::class]);
     }
 }

@@ -121,7 +121,7 @@ Each craft in the list looks like this. `image` is `null` when there is no pictu
 }
 ```
 
-`GET /products/{slug}` adds `description` and `images`. A hidden craft gives 404.
+`GET /products/{slug}` adds `description`, `images` and `product_idea_id`, the vote to bring the craft back, or `null`. A hidden craft gives 404.
 
 ## Cart
 
@@ -165,6 +165,32 @@ Before an order is cancelled, the API closes its payment page at Stripe. If the 
 
 The answer is 409 when the order can't be paid any more, and 503 when Stripe can't be reached.
 
+## Voting
+
+`GET /product-ideas` shows what customers can vote for, the most votes first. It works without a login.
+
+| Parameter | Notes |
+|---|---|
+| `status` | `open`, `planned` or `in_shop`. Without it, only `open` and `planned` |
+| `sort` | `votes`, `-votes`, `created_at` or `-created_at` |
+
+```json
+{
+  "id": 1,
+  "name": "Wind chime",
+  "description": "A glass wind chime ...",
+  "origin": "japan",
+  "status": "open",
+  "votes_count": 12,
+  "has_voted": true,
+  "product_slug": null
+}
+```
+
+`has_voted` is `null` for a visitor. If the access token is too old, the customer counts as a visitor here, because the list is for everybody. `product_slug` is a craft in the shop that belongs to the idea.
+
+A customer has one vote for each idea and can take it back. Both requests answer with the idea and its new number of votes. Once the craft is in the shop, voting is over and the answer is 409.
+
 ## Admin
 
 Every request looks up in the database if the account is an admin. The token doesn't say so, because an old token would keep the right for up to 15 minutes. Everybody else gets 403.
@@ -189,6 +215,14 @@ Every request looks up in the database if the account is an admin. The token doe
 | `cancelled` | 409 | 409 |
 
 If Stripe can't be reached, the answer is 503 and the order stays `paid`. Trying again is safe, because Stripe pays back only once.
+
+**Ideas to vote for.** Only the admin adds them. When a craft arrives, the admin links it and closes the vote in one request:
+
+```json
+{ "status": "in_shop", "product_id": 25 }
+```
+
+Everybody who voted then gets one email. The craft must be visible and in stock, or the answer is 409. After that, `status` and `product_id` can't change any more. To bring the same craft back another time, the admin adds a new idea.
 
 **Overview.** `GET /admin/overview` has the `sales` of today and of the last 30 days without refunded orders, the number of `orders_to_ship`, and up to 10 crafts with `low_stock`, which means 3 or fewer. A day starts at midnight in Japan.
 
@@ -249,7 +283,7 @@ All start with `/admin` and need an admin account.
 | `GET /admin/products/{id}/stock`, `POST /admin/products/{id}/stock` | Stock history, or a change by hand |
 | `GET /admin/orders`, `GET /admin/orders/{number}` | All orders |
 | `POST /admin/orders/{number}/ship`, `POST /admin/orders/{number}/cancel` | Send an order, or cancel it and give the money back |
-| `/admin/product-ideas` | List with votes, create, change and delete |
+| `/admin/product-ideas`, `/admin/product-ideas/{id}` | List with votes, show, create, change and delete |
 | `GET /admin/reviews`, `DELETE /admin/reviews/{id}` | Reviews |
 
 ### Stripe
