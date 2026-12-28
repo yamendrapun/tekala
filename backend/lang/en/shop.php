@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'admin_stays' => 'An admin account can not be deleted here.',
     'cannot_cancel' => 'This order can no longer be cancelled.',
     'cannot_pay' => 'This order can no longer be paid.',
     'cannot_ship' => 'Only a paid order can be shipped.',
@@ -8,8 +9,10 @@ return [
     'idea_is_finished' => 'This craft is in the shop already. Please create a new idea instead.',
     'idea_needs_craft' => 'Please link a craft first that is visible in the shop and in stock.',
     'not_enough_stock' => 'Sorry, there are not enough left of ":name" (:stock in stock).',
+    'order_is_open' => 'You still have an order that has not been sent. Please wait until it is on its way.',
     'payment_unavailable' => "The payment service can't be reached. Please try again in a moment.",
     'product_was_ordered' => 'This craft has been ordered and can no longer be deleted. Please hide it instead.',
+    'reset_failed' => 'This link is too old or was used already. Please ask for a new one.',
     'review_needs_order' => 'Only customers who bought this craft can review it.',
     'reviewed_already' => 'You have reviewed this craft already. You can change your review.',
     'shipping' => 'Shipping',

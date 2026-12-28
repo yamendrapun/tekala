@@ -28,22 +28,34 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api', fn (Request $request): Limit => Limit::perMinute(60)
             ->by($request->user()->id ?? $request->ip()));
 
-        // Slows down guessing: for one account, and for many accounts from one place
-        RateLimiter::for('login', function (Request $request): array {
-            // This runs before the validation, so the email can still be anything
-            $email = $request->input('email');
+        RateLimiter::for('login', $this->limitGuessing(...));
 
-            return [
-                Limit::perMinute(5)->by((is_string($email) ? Str::lower($email) : '').'|'.$request->ip()),
-                Limit::perMinute(20)->by($request->ip()),
-            ];
-        });
+        // Counted apart from the login. Somebody who tried five wrong passwords must still
+        // be able to ask for a new one.
+        RateLimiter::for('password', $this->limitGuessing(...));
 
         RateLimiter::for('register', fn (Request $request): Limit => Limit::perMinute(10)->by($request->ip()));
 
         // The package also looks for a token in the address, where it would end up
         // in log files and in the browser history
         $this->app->extend('tymon.jwt.parser', fn (Parser $parser): Parser => $parser->setChain([new AuthHeaders]));
+    }
+
+    /**
+     * Slows down guessing: for one account, and for many accounts from one place.
+     *
+     * @return list<Limit>
+     */
+    private function limitGuessing(Request $request): array
+    {
+        // This runs before the validation, so the email can still be anything
+        $email = $request->input('email');
+        $account = $request->user()->id ?? (is_string($email) ? Str::lower($email) : '');
+
+        return [
+            Limit::perMinute(5)->by($account.'|'.$request->ip()),
+            Limit::perMinute(20)->by($request->ip()),
+        ];
     }
 
     /**

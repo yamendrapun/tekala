@@ -93,6 +93,20 @@ A wrong email and a wrong password give the same 422 error, so that a stranger c
 
 A mobile app would get the refresh token in the answer instead of a cookie, and keep it in the phone's secure storage.
 
+## Account
+
+**Forgot password.** `POST /auth/forgot-password` takes an `email` and always answers 204, with or without such an account. The email has a link that works once and for 60 minutes. Only its hash is saved, and the email is encrypted while it waits in the queue. The token is after the `#` of the link, because browsers never send that part to a server, so it can't end up in log files.
+
+`POST /auth/reset-password` takes `email`, `token` and the new `password`. It logs out all devices, and the customer logs in again. A wrong, old or used link gives 422.
+
+**Changes.** `PATCH /me` takes `name`, `locale`, `email` and `password`, all optional. A new email or password also needs `current_password`, so that nobody can take over the account on an open computer. The old email address always gets a warning. A new password logs out all other devices.
+
+An access token that was given out before still works until it expires, 15 minutes at most.
+
+**Deleting.** `DELETE /me` takes `current_password`. Addresses, reviews and votes are deleted too. Orders stay for the books, with their copy of the address, but without a link to an account. Unpaid orders are cancelled first. While a paid order has not been sent, or for an admin, the answer is 409.
+
+All of these allow five tries a minute.
+
 ## Products
 
 `GET /products` takes these parameters. All are optional, and they work together. A wrong value gives a 422 error.
@@ -276,7 +290,7 @@ The shop only ships inside Japan. `prefecture` is the Japanese name, such as `Êù
 | `POST /auth/refresh` | Get a new access token |
 | `POST /auth/logout` | Log out |
 | `POST /auth/forgot-password`, `POST /auth/reset-password` | Choose a new password |
-| `GET /me`, `PATCH /me`, `DELETE /me` | Own account |
+| `GET /me`, `PATCH /me`, `DELETE /me` | Show, change or delete the own account |
 
 ### Customers
 
