@@ -2,24 +2,28 @@ import { Link, Navigate, useLocation } from 'react-router'
 import { useAuth } from '../auth/auth-context'
 import { Form } from '../components/Form'
 import { TextField } from '../components/TextField'
+import { usePageTitle } from '../lib/usePageTitle'
+import { useText } from '../text/locale'
 
 export function LoginPage() {
   const { user, logIn } = useAuth()
   const { state } = useLocation()
+  const text = useText()
+  usePageTitle(text.logIn)
 
   // Also right after logging in
   if (user) return <Navigate to={state?.from ?? '/account'} replace />
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="mb-6 text-3xl font-bold">Log in</h1>
+      <h1 className="mb-6 text-3xl font-bold">{text.logIn}</h1>
 
-      <Form onSubmit={logIn} submitLabel="Log in">
+      <Form onSubmit={logIn} submitLabel={text.logIn}>
         {(errors) => (
           <>
-            <TextField label="Email" name="email" type="email" autoComplete="email" errors={errors.email} />
+            <TextField label={text.email} name="email" type="email" autoComplete="email" errors={errors.email} />
             <TextField
-              label="Password"
+              label={text.password}
               name="password"
               type="password"
               autoComplete="current-password"
@@ -30,9 +34,9 @@ export function LoginPage() {
       </Form>
 
       <p className="mt-6">
-        New here?{' '}
+        {text.newHere}{' '}
         <Link to="/register" state={state} className="font-medium underline">
-          Create an account
+          {text.createAnAccount}
         </Link>
       </p>
     </div>

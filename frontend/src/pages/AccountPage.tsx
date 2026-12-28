@@ -1,31 +1,33 @@
-import { useQuery } from '@tanstack/react-query'
-import { api, type User } from '../lib/api'
+import { LoadError } from '../components/LoadError'
+import type { User } from '../lib/api'
+import { useApi } from '../lib/useApi'
+import { usePageTitle } from '../lib/usePageTitle'
+import { useText } from '../text/locale'
 
 export function AccountPage() {
-  const me = useQuery({
-    queryKey: ['me'],
-    queryFn: ({ signal }) => api<{ data: User }>('/me', { signal }),
-  })
+  const text = useText()
+  const me = useApi<{ data: User }>('/me')
+  usePageTitle(text.myAccount)
 
   return (
     <>
-      <h1 className="text-3xl font-bold">My account</h1>
+      <h1 className="text-3xl font-bold">{text.myAccount}</h1>
 
       {me.isPending && (
         <p role="status" className="mt-6">
-          Loading...
+          {text.loading}
         </p>
       )}
       {me.isError && (
-        <p role="alert" className="mt-6">
-          We could not load your account. Please try again.
-        </p>
+        <div className="mt-6">
+          <LoadError error={me.error} onRetry={me.refetch} />
+        </div>
       )}
       {me.isSuccess && (
         <dl className="mt-6 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-3 rounded-lg border border-stone-200 bg-white p-5">
-          <dt className="text-stone-600">Name</dt>
+          <dt className="text-stone-600">{text.name}</dt>
           <dd className="wrap-anywhere">{me.data.data.name}</dd>
-          <dt className="text-stone-600">Email</dt>
+          <dt className="text-stone-600">{text.email}</dt>
           <dd className="wrap-anywhere">{me.data.data.email}</dd>
         </dl>
       )}

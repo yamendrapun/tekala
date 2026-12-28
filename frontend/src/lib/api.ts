@@ -1,4 +1,4 @@
-export type Locale = 'en' | 'ja'
+import { getLocale, type Locale } from '../text/locale'
 
 /** An answer from the API that is not a success. See docs/api.md. */
 export class ApiError extends Error {
@@ -17,7 +17,6 @@ export class ApiError extends Error {
 type Options = {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   body?: unknown
-  locale?: Locale
   signal?: AbortSignal
 }
 
@@ -92,14 +91,14 @@ function remember({ data }: Login): User {
 }
 
 async function send<T>(path: string, options: Options): Promise<T> {
-  const { method = 'GET', body, locale = 'en', signal } = options
+  const { method = 'GET', body, signal } = options
 
   const response = await fetch(`/api/v1${path}`, {
     method,
     signal,
     headers: {
       Accept: 'application/json',
-      'Accept-Language': locale,
+      'Accept-Language': getLocale(),
       ...(accessToken === null ? {} : { Authorization: `Bearer ${accessToken}` }),
       ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
     },

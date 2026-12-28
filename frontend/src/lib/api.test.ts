@@ -1,4 +1,5 @@
 import { expect, test, vi } from 'vitest'
+import { setLocale } from '../text/locale'
 import { api, ApiError } from './api'
 
 function answerWith(status: number, body: string | null) {
@@ -10,7 +11,9 @@ function answerWith(status: number, body: string | null) {
 test('asks in the chosen language', async () => {
   const fetch = answerWith(200, '{"data":[]}')
 
-  await expect(api('/products', { locale: 'ja' })).resolves.toEqual({ data: [] })
+  setLocale('ja')
+
+  await expect(api('/products')).resolves.toEqual({ data: [] })
 
   expect(fetch).toHaveBeenCalledWith(
     '/api/v1/products',
