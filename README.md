@@ -46,6 +46,8 @@ docker compose exec api composer check   # code style, types and tests of the AP
 docker compose exec web npm run check    # code style, types, tests and build of the website
 ```
 
+GitHub runs the same checks for every pull request.
+
 ## Postman
 
 Import both files from [docs/postman](docs/postman) and choose the environment **Tekala local**.
