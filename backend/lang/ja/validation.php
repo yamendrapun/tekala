@@ -12,6 +12,7 @@ return [
     'email' => '正しい:attributeを入力してください。',
     'enum' => '選択した:attributeは正しくありません。',
     'exists' => '選択した:attributeは存在しません。',
+    'file' => ':attributeのファイルを選んでください。',
     'gte' => [
         'numeric' => ':attributeは:value以上にしてください。',
     ],
@@ -19,9 +20,11 @@ return [
     'integer' => ':attributeは整数で入力してください。',
     'max' => [
         'array' => ':attributeは:max件以内にしてください。',
+        'file' => ':attributeは:maxキロバイト以下にしてください。',
         'numeric' => ':attributeは:max以下にしてください。',
         'string' => ':attributeは:max文字以内で入力してください。',
     ],
+    'mimes' => ':attributeは:values形式のファイルにしてください。',
     'min' => [
         'numeric' => ':attributeは:min以上にしてください。',
         'string' => ':attributeは:min文字以上で入力してください。',
@@ -31,9 +34,12 @@ return [
     'required' => ':attributeを入力してください。',
     'string' => ':attributeは文字で入力してください。',
     'unique' => 'この:attributeはすでに使われています。',
+    'uploaded' => ':attributeをアップロードできませんでした。',
 
     'attributes' => [
         'address_id' => '住所',
+        'alt_en' => '画像の説明（英語）',
+        'alt_ja' => '画像の説明（日本語）',
         'category' => 'カテゴリー',
         'category_id' => 'カテゴリー',
         'change' => '増減数',
@@ -43,6 +49,7 @@ return [
         'description_ja' => '説明（日本語）',
         'comment' => 'コメント',
         'email' => 'メールアドレス',
+        'image' => '画像',
         'in_stock' => '在庫の条件',
         'is_published' => '公開設定',
         'items' => 'カート',

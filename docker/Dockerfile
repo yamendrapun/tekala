@@ -2,8 +2,9 @@
 FROM php:8.5-apache
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libzip-dev unzip \
-    && docker-php-ext-install -j"$(nproc)" pdo_mysql zip \
+    && apt-get install -y --no-install-recommends libjpeg62-turbo-dev libpng-dev libwebp-dev libzip-dev unzip \
+    && docker-php-ext-configure gd --with-jpeg --with-webp \
+    && docker-php-ext-install -j"$(nproc)" exif gd pdo_mysql zip \
     && rm -rf /var/lib/apt/lists/* \
     && a2enmod rewrite \
     && sed -ri 's!/var/www/html!/var/www/html/public!' /etc/apache2/sites-available/000-default.conf \

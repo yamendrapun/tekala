@@ -26,7 +26,7 @@ class VotingTest extends TestCase
         $this->getJson('/api/v1/product-ideas', ['Accept-Language' => 'ja'])->assertOk()
             ->assertJsonPath('data.*.id', [$many->id, $few->id])
             ->assertJsonPath('data.0', [
-                'id' => $many->id, 'name' => '風鈴', 'description' => 'テスト用です。', 'origin' => 'nepal', 'status' => 'planned',
+                'id' => $many->id, 'name' => '風鈴', 'description' => 'テスト用です。', 'origin' => 'nepal', 'image' => null, 'status' => 'planned',
                 'votes_count' => 2, 'has_voted' => null, 'product_slug' => null,
             ])
             ->assertJsonPath('meta.total', 2);

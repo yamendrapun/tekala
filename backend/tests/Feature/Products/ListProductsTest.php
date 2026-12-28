@@ -23,7 +23,7 @@ class ListProductsTest extends TestCase
         $product->images()->create(['path' => 'products/main.jpg', 'alt_en' => 'Front', 'alt_ja' => '前', 'position' => 1]);
 
         $this->getJson('/api/v1/products')->assertOk()->assertExactJsonStructure([
-            'data' => [['id', 'slug', 'name', 'origin', 'price', 'stock', 'rating', 'reviews_count', 'category' => ['slug', 'name'], 'image' => ['url', 'alt']]],
+            'data' => [['id', 'slug', 'name', 'origin', 'price', 'stock', 'rating', 'reviews_count', 'category' => ['slug', 'name'], 'image' => ['url', 'small_url', 'alt']]],
             'links' => ['first', 'last', 'prev', 'next'],
             'meta' => ['current_page', 'last_page', 'per_page', 'total'],
         ])->assertJson(['data' => [[

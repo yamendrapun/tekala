@@ -88,6 +88,10 @@ Route::middleware('auth')->group(function (): void {
             Route::post('', 'store')->whereNumber('id');
         });
 
+        Route::post('products/{id}/images', [Admin\ProductImageController::class, 'store'])->whereNumber('id');
+        Route::patch('images/{id}', [Admin\ProductImageController::class, 'update'])->whereNumber('id');
+        Route::delete('images/{id}', [Admin\ProductImageController::class, 'destroy'])->whereNumber('id');
+
         Route::prefix('orders')->controller(Admin\OrderController::class)->group(function (): void {
             Route::get('', 'index');
             Route::get('{number}', 'show');
@@ -104,6 +108,8 @@ Route::middleware('auth')->group(function (): void {
             Route::get('{id}', 'show')->whereNumber('id');
             Route::patch('{id}', 'update')->whereNumber('id');
             Route::delete('{id}', 'destroy')->whereNumber('id');
+            Route::post('{id}/image', 'savePicture')->whereNumber('id');
+            Route::delete('{id}/image', 'deletePicture')->whereNumber('id');
         });
     });
 });
