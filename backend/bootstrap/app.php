@@ -4,6 +4,9 @@ use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Lang;
+use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -15,8 +18,21 @@ return Application::configure(basePath: dirname(__DIR__))
         // For all addresses, so that a 404 is in the right language too
         $middleware->append(SetLocale::class);
         $middleware->throttleApi();
+        // There is no login page to send anybody to
+        $middleware->redirectGuestsTo(fn (): null => null);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // This is only an API, so an error is never an HTML page
         $exceptions->shouldRenderJsonWhen(fn (): bool => true);
+
+        // Laravel has these messages only in English
+        $exceptions->respond(function (Response $response): Response {
+            $message = 'errors.'.$response->getStatusCode();
+
+            if ($response instanceof JsonResponse && Lang::has($message)) {
+                $response->setData(['message' => __($message)]);
+            }
+
+            return $response;
+        });
     })->create();

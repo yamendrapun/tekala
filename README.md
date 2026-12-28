@@ -4,7 +4,7 @@ A demo online shop for handmade crafts from Nepal and Japan, in English and Japa
 
 **Te** (手) is "hand" in Japanese and **kala** (कला) is "art" in Nepali.
 
-> The project is just starting. The shop itself is not built yet.
+> The project is just starting. Customers can create an account and log in, but the shop itself is not built yet.
 
 - [Architecture](docs/architecture.md)
 - [API design](docs/api.md)
@@ -24,7 +24,10 @@ You only need [Docker](https://www.docker.com/products/docker-desktop/).
 ```sh
 docker compose up -d
 docker compose exec api composer setup
+docker compose exec api php artisan db:seed
 ```
+
+The last command adds two demo accounts, `customer@example.com` and `admin@example.com`, both with the password `password`.
 
 | Address | What it is |
 |---|---|
