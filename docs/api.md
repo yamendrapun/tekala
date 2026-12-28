@@ -71,8 +71,23 @@ There are two tokens:
 
 1. Login gives both tokens.
 2. When the access token is too old, the website asks `/auth/refresh` for a new one. The customer doesn't notice.
-3. Each refresh token works once and is replaced by a new one. If an old one is used again, somebody may have stolen it, so that login is ended on every device that shares it.
+3. Each refresh token is replaced by a new one when it is used. If an old one comes back later, somebody may have stolen it, so that login ends. Logins on other devices go on. An old token still works for 30 seconds, because two open tabs may send the same one.
 4. Logout deletes the refresh token and blocks the access token.
+
+Login, registration and refresh give the same answer:
+
+```json
+{
+  "data": {
+    "user": { "id": 1, "name": "Hana Sato", "email": "hana@example.com", "locale": "en", "is_admin": false },
+    "access_token": "eyJ0eXAi...",
+    "token_type": "Bearer",
+    "expires_in": 900
+  }
+}
+```
+
+A wrong email and a wrong password give the same 422 error, so that a stranger can't find out who has an account. After five tries in a minute, the answer is 429.
 
 **Why two tokens?** A JWT is hard to take back once it has been given out. It is therefore short-lived, and the refresh token, which the server can delete at any time, keeps the customer logged in.
 
@@ -141,4 +156,4 @@ All start with `/admin` and need an admin account.
 
 ## Testing with Postman
 
-Import both files from [docs/postman](postman) and choose the environment **Tekala local**.
+Import both files from [docs/postman](postman) and choose the environment **Tekala local**. **Log in** saves the access token for the other requests.

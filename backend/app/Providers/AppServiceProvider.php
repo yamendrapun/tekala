@@ -7,7 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
+use Laravel\Telescope\Telescope;
 use Laravel\Telescope\TelescopeServiceProvider;
+use PHPOpenSourceSaver\JWTAuth\Http\Parser\AuthHeaders;
+use PHPOpenSourceSaver\JWTAuth\Http\Parser\Parser;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -23,6 +27,23 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('api', fn (Request $request): Limit => Limit::perMinute(60)
             ->by($request->user()->id ?? $request->ip()));
+
+        // Slows down guessing: for one account, and for many accounts from one place
+        RateLimiter::for('login', function (Request $request): array {
+            // This runs before the validation, so the email can still be anything
+            $email = $request->input('email');
+
+            return [
+                Limit::perMinute(5)->by((is_string($email) ? Str::lower($email) : '').'|'.$request->ip()),
+                Limit::perMinute(20)->by($request->ip()),
+            ];
+        });
+
+        RateLimiter::for('register', fn (Request $request): Limit => Limit::perMinute(10)->by($request->ip()));
+
+        // The package also looks for a token in the address, where it would end up
+        // in log files and in the browser history
+        $this->app->extend('tymon.jwt.parser', fn (Parser $parser): Parser => $parser->setChain([new AuthHeaders]));
     }
 
     /**
@@ -36,6 +57,8 @@ class AppServiceProvider extends ServiceProvider
         }
 
         $this->app->register(TelescopeServiceProvider::class);
+        Telescope::hideRequestHeaders(['cookie']);
+        Telescope::hideResponseParameters(['data.access_token']);
         $this->loadMigrationsFrom(base_path('vendor/laravel/telescope/database/migrations'));
     }
 }
