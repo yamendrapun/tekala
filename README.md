@@ -4,14 +4,45 @@ A demo online shop for handmade crafts from Nepal and Japan, in English and Japa
 
 **Te** (手) is "hand" in Japanese and **kala** (कला) is "art" in Nepali.
 
-> The project is being planned. There is no code to run yet.
+> The project is just starting. The shop itself is not built yet.
 
 - [Architecture](docs/architecture.md)
+- [API design](docs/api.md)
 - [Database design](docs/database.md)
 - [Screens](docs/screens.md)
 
-## Planned tools
+## Tools
 
-- **Backend:** Laravel 13 API with Sanctum, MySQL
+- **Backend:** Laravel 13 API with JWT login, PHP 8.5, MySQL 9.7
 - **Frontend:** React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS
 - Docker for everything
+
+## Setup
+
+You only need [Docker](https://www.docker.com/products/docker-desktop/).
+
+```sh
+docker compose up -d
+docker compose exec api composer setup
+```
+
+| Address | What it is |
+|---|---|
+| <http://localhost:8110> | The website |
+| <http://localhost:8111/api/v1/status> | The API, for Postman |
+| <http://localhost:8111/telescope> | Telescope, which shows every request, query and error. Only in development |
+| <http://localhost:8028> | Emails (Mailpit) |
+| <http://localhost:8112> | phpMyAdmin, after `docker compose up -d phpmyadmin`. Log in as `tekala` with the password `local-only` |
+
+To stop everything, run `docker compose --profile tools down`. Adding `-v` deletes the database too.
+
+## Checks
+
+```sh
+docker compose exec api composer check   # code style, types and tests of the API
+docker compose exec web npm run check    # code style, types, tests and build of the website
+```
+
+## Postman
+
+Import both files from [docs/postman](docs/postman) and choose the environment **Tekala local**.

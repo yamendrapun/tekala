@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "Tekala API",
+    "description": "All requests of the Tekala API. The rules are in docs/api.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "{{locale}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/status",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "status"
+          ]
+        },
+        "description": "Shows if the API and its database work."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('The API works', () => {",
+              "  pm.response.to.have.status(200)",
+              "  pm.expect(pm.response.json().data.status).to.eql('ok')",
+              "})",
+              "",
+              "pm.test('It answers in the chosen language', () => {",
+              "  pm.expect(pm.response.json().data.locale).to.eql(pm.environment.get('locale'))",
+              "})"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

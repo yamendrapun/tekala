@@ -20,7 +20,7 @@ Both parts are in one repository:
 
 ## One address
 
-The browser sees the website and the API at the same address. On a developer's computer, Vite passes `/api` and `/sanctum` on to Laravel. Online, Laravel delivers the finished React files itself, so there is only one server to run, and no cross-origin (CORS) setup.
+The browser sees the website and the API at the same address. On a developer's computer, Vite passes `/api` and `/storage` on to Laravel. Online, Laravel delivers the finished React files itself, so there is only one server to run, and no cross-origin (CORS) setup.
 
 ## Decisions
 
@@ -28,7 +28,7 @@ The browser sees the website and the API at the same address. On a developer's c
 
 **React with Vite instead of Next.js.** Laravel is already the server, so a second one would mostly pass data along. The cost is that search engines find the product pages less easily. A real shop should think about this again.
 
-**Login with cookies, not tokens.** Laravel Sanctum keeps the login in a cookie that JavaScript can't read, so a script on the page can't steal it. A mobile app would use Sanctum's tokens.
+**Login with JWT.** A short-lived access token and a refresh token, explained in the [API design](api.md#login-with-jwt). It works the same for the website and a mobile app. The cost is more code than Laravel Sanctum, whose cookie login would be simpler for a website alone.
 
 **Every address starts with `/api/v1`.** An old mobile app must keep working after the API changes.
 
