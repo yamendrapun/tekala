@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-// stock is left out on purpose. It may only change together with its history.
+// stock is left out on purpose. Only ChangeStock may change it.
 #[Fillable([
     'category_id', 'slug', 'name_en', 'name_ja', 'description_en', 'description_ja',
     'origin', 'price', 'is_published',
@@ -33,6 +33,12 @@ class Product extends Model
     public function images(): HasMany
     {
         return $this->hasMany(ProductImage::class)->orderBy('position')->orderBy('id');
+    }
+
+    /** @return HasMany<StockMovement, $this> */
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(StockMovement::class);
     }
 
     /** @param  Builder<self>  $query */
