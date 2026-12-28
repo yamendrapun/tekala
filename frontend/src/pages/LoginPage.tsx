@@ -18,6 +18,12 @@ export function LoginPage() {
     <div className="mx-auto max-w-md">
       <h1 className="mb-6 text-3xl font-bold">{text.logIn}</h1>
 
+      {state?.hasNewPassword && (
+        <p role="status" className="mb-5">
+          {text.passwordChanged}
+        </p>
+      )}
+
       <Form onSubmit={logIn} submitLabel={text.logIn}>
         {(errors) => (
           <>
@@ -34,6 +40,11 @@ export function LoginPage() {
       </Form>
 
       <p className="mt-6">
+        <Link to="/forgot-password" className="font-medium underline">
+          {text.forgotPassword}
+        </Link>
+      </p>
+      <p className="mt-3">
         {text.newHere}{' '}
         <Link to="/register" state={state} className="font-medium underline">
           {text.createAnAccount}

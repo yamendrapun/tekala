@@ -1,16 +1,22 @@
 import type { RouteObject } from 'react-router'
 import { RequireLogin } from './auth/RequireLogin'
+import { AccountLayout } from './layouts/AccountLayout'
 import { ShopLayout } from './layouts/ShopLayout'
 import { AccountPage } from './pages/AccountPage'
+import { AddressesPage } from './pages/AddressesPage'
 import { CartPage } from './pages/CartPage'
 import { CheckoutPage } from './pages/CheckoutPage'
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
+import { GoodbyePage } from './pages/GoodbyePage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { OrderPage } from './pages/OrderPage'
+import { OrdersPage } from './pages/OrdersPage'
 import { PhotoCreditsPage } from './pages/PhotoCreditsPage'
 import { ProductPage } from './pages/ProductPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { ResetPasswordPage } from './pages/ResetPasswordPage'
 import { ShopPage } from './pages/ShopPage'
 
 export const routes: RouteObject[] = [
@@ -24,10 +30,20 @@ export const routes: RouteObject[] = [
       { path: 'photo-credits', element: <PhotoCreditsPage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'register', element: <RegisterPage /> },
+      { path: 'forgot-password', element: <ForgotPasswordPage /> },
+      { path: 'reset-password', element: <ResetPasswordPage /> },
+      { path: 'goodbye', element: <GoodbyePage /> },
       {
         element: <RequireLogin />,
         children: [
-          { path: 'account', element: <AccountPage /> },
+          {
+            element: <AccountLayout />,
+            children: [
+              { path: 'orders', element: <OrdersPage /> },
+              { path: 'addresses', element: <AddressesPage /> },
+              { path: 'account', element: <AccountPage /> },
+            ],
+          },
           { path: 'checkout', element: <CheckoutPage /> },
           { path: 'orders/:number', element: <OrderPage /> },
         ],

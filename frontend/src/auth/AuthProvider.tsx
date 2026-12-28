@@ -18,6 +18,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const leave = useCallback(() => {
+    api.forgetToken()
     localStorage.removeItem(HAS_LOGIN)
     setUser(null)
     // The next person at this computer must not see the orders of the last one
@@ -47,6 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await api.logOut()
         leave()
       },
+      leave,
     }),
     [user, isLoading, enter, leave],
   )

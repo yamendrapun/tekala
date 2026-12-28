@@ -6,14 +6,31 @@ import { useText } from "../text/locale";
 type Props = {
   onSubmit: (values: Record<string, FormDataEntryValue>) => Promise<void>;
   submitLabel: string;
+  /** Shown after saving, for a form that stays on the page */
+  savedMessage?: string;
+  /** For something that can't be undone */
+  isDangerous?: boolean;
   /** Gets the wrong fields that the API reported */
   children: (errors: Partial<Record<string, string[]>>) => ReactNode;
 };
 
-export function Form({ onSubmit, submitLabel, children }: Props) {
+export function Form({
+  onSubmit,
+  submitLabel,
+  savedMessage,
+  isDangerous = false,
+  children,
+}: Props) {
   const text = useText();
   const form = useRef<HTMLFormElement>(null);
-  const { mutate, isPending, error } = useMutation({ mutationFn: onSubmit });
+  const { mutate, isPending, isSuccess, error } = useMutation({
+    mutationFn: onSubmit,
+    // Passwords must not stay in a form that has been saved
+    onSuccess: () =>
+      form.current
+        ?.querySelectorAll<HTMLInputElement>("[type=password]")
+        .forEach((field) => (field.value = "")),
+  });
 
   const errors = error instanceof ApiError ? error.errors : {};
   const hasWrongField = Object.keys(errors).length > 0;
@@ -46,13 +63,22 @@ export function Form({ onSubmit, submitLabel, children }: Props) {
 
       {children(errors)}
 
-      <button
-        type="submit"
-        aria-disabled={isPending}
-        className="w-full rounded-lg bg-orange-900 px-4 py-3 font-semibold text-white hover:bg-orange-800 aria-disabled:opacity-60"
-      >
-        {isPending ? text.pleaseWait : submitLabel}
-      </button>
+      <div>
+        <button
+          type="submit"
+          aria-disabled={isPending}
+          className={`w-full ${isDangerous ? "button-danger" : "button-main"}`}
+        >
+          {isPending ? text.pleaseWait : submitLabel}
+        </button>
+
+        {/* Always there, because screen readers only notice when its text changes */}
+        {savedMessage && (
+          <p role="status" className="not-empty:mt-3">
+            {isSuccess && savedMessage}
+          </p>
+        )}
+      </div>
     </form>
   );
 }

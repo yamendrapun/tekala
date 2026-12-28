@@ -85,6 +85,11 @@ export async function logOut(): Promise<void> {
   accessToken = null
 }
 
+/** Without asking the API, which has ended the login already */
+export function forgetToken() {
+  accessToken = null
+}
+
 function remember({ data }: Login): User {
   accessToken = data.access_token
   return data.user
