@@ -4,7 +4,7 @@ A demo online shop for handmade crafts from Nepal and Japan, in English and Japa
 
 **Te** (手) is "hand" in Japanese and **kala** (कला) is "art" in Nepali.
 
-> The project is just starting. The API has accounts and products. The shop itself is not built yet.
+> The project is just starting. The API has accounts, products, a cart and orders. The shop itself is not built yet.
 
 - [Architecture](docs/architecture.md)
 - [API design](docs/api.md)

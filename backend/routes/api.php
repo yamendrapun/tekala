@@ -1,8 +1,11 @@
 <?php
 
+use App\Http\Controllers\Api\AddressController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\MeController;
+use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\StatusController;
 use Illuminate\Support\Facades\Route;
@@ -13,6 +16,7 @@ Route::get('status', StatusController::class);
 Route::get('categories', [CategoryController::class, 'index']);
 Route::get('products', [ProductController::class, 'index']);
 Route::get('products/{slug}', [ProductController::class, 'show']);
+Route::post('cart/quote', [CartController::class, 'quote']);
 
 Route::prefix('auth')->controller(AuthController::class)->group(function (): void {
     Route::post('register', 'register')->middleware('throttle:register');
@@ -23,4 +27,18 @@ Route::prefix('auth')->controller(AuthController::class)->group(function (): voi
 
 Route::middleware('auth')->group(function (): void {
     Route::get('me', [MeController::class, 'show']);
+
+    Route::prefix('addresses')->controller(AddressController::class)->group(function (): void {
+        Route::get('', 'index');
+        Route::post('', 'store');
+        Route::patch('{id}', 'update')->whereNumber('id');
+        Route::delete('{id}', 'destroy')->whereNumber('id');
+    });
+
+    Route::prefix('orders')->controller(OrderController::class)->group(function (): void {
+        Route::get('', 'index');
+        Route::post('', 'store');
+        Route::get('{number}', 'show');
+        Route::post('{number}/cancel', 'cancel');
+    });
 });

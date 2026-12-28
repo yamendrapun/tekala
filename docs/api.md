@@ -123,6 +123,33 @@ Each craft in the list looks like this. `image` is `null` when there is no pictu
 
 `GET /products/{slug}` adds `description` and `images`. A hidden craft gives 404.
 
+## Cart
+
+`POST /cart/quote` prices a cart and saves nothing. It works without a login.
+
+```json
+{ "items": [{ "product_id": 1, "quantity": 2 }] }
+```
+
+The answer has `subtotal`, `shipping_fee`, `total`, `tax` and `free_shipping_from`, and for each item its `total`, its `product` and a `problem`. While any item has a problem, `can_order` is `false`.
+
+| `problem` | Meaning |
+|---|---|
+| `null` | Everything is fine |
+| `not_enough_stock` | There are fewer left. `product.stock` says how many |
+| `sold_out` | None are left |
+| `unavailable` | No longer for sale. `product` is `null` |
+
+## Orders
+
+`POST /orders` takes the same `items`, the `address_id` of a saved address, and the `total` that the customer saw in the cart. If a price has changed since then, the answer is 409 and nobody pays a price they didn't see. It is also 409 when a craft has sold out.
+
+A new order is `pending`, and its crafts are kept until `expires_at`, 30 minutes later. An unpaid order can be cancelled by the customer. After 30 minutes, the shop cancels it.
+
+## Addresses
+
+The shop only ships inside Japan. `prefecture` is the Japanese name, such as `東京都`. `phone` and `postal_code` may be written with or without hyphens and in wide digits. A customer can save 10 addresses.
+
 ## Requests
 
 ### Everybody

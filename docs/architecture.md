@@ -33,3 +33,5 @@ The browser sees the website and the API at the same address. On a developer's c
 **Every address starts with `/api/v1`.** An old mobile app must keep working after the API changes.
 
 **The language is sent with each request.** The website sends `Accept-Language: en` or `ja`, and the API answers in that language. The rest of the request stays the same.
+
+**A scheduler cancels unpaid orders.** Every minute it looks for orders that were not paid in time. In Docker it is the `scheduler` service. Online it needs one cron job that runs `php artisan schedule:run`.
