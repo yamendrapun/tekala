@@ -26,6 +26,15 @@
   }
 }
 
+/* The most important button of a page */
+@utility button-main {
+  @apply rounded-lg bg-orange-900 px-6 py-3 text-center font-semibold text-white hover:bg-orange-800;
+
+  &[aria-disabled='true'] {
+    @apply cursor-default opacity-60 hover:bg-orange-900;
+  }
+}
+
 /* A woven pattern for Nepal and waves for Japan. Also shown when a craft has no photo. */
 @utility pattern-nepal {
   background: url('./assets/nepal.svg');

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { AddToCart } from '../cart/AddToCart'
 import { LoadError } from '../components/LoadError'
 import { ApiError } from '../lib/api'
 import { useApi } from '../lib/useApi'
@@ -58,6 +59,8 @@ function Details({ product }: { product: ProductDetail }) {
         <p className={`mt-1 ${product.stock <= FEW ? 'font-medium text-orange-900' : 'text-stone-600'}`}>
           {product.stock === 0 ? text.soldOut : product.stock <= FEW ? text.onlyLeft(product.stock) : text.inStock}
         </p>
+
+        <AddToCart product={product} />
 
         <p className="mt-6 max-w-prose leading-relaxed whitespace-pre-line text-stone-800">{product.description}</p>
       </div>
