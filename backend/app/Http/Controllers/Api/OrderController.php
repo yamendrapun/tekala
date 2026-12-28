@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\Orders\CancelOrder;
 use App\Actions\Orders\PlaceOrder;
+use App\Actions\Orders\StartPayment;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Orders\PlaceOrderRequest;
 use App\Http\Requests\PaginatedRequest;
@@ -51,6 +52,13 @@ class OrderController extends Controller
         abort_unless($cancelOrder->handle($this->find($user, $number)), 409, __('shop.cannot_cancel'));
 
         return new OrderDetailResource($this->find($user, $number));
+    }
+
+    public function pay(#[CurrentUser] User $user, string $number, StartPayment $startPayment): JsonResponse
+    {
+        $order = $this->find($user, $number)->setRelation('user', $user);
+
+        return response()->json(['data' => ['url' => $startPayment->handle($order)]]);
     }
 
     private function find(User $user, string $number): Order

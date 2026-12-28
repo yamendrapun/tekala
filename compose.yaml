@@ -68,6 +68,15 @@ services:
         ports:
             - "127.0.0.1:8028:8025"
 
+    # Optional, to test payments. Passes Stripe's messages on to the API on this computer.
+    stripe:
+        image: stripe/stripe-cli
+        profiles: [payments]
+        env_file: backend/.env
+        entrypoint: sh -c 'stripe listen --api-key "$$STRIPE_SECRET" --events checkout.session.completed,checkout.session.async_payment_succeeded --forward-to http://api/api/v1/stripe/webhook'
+        depends_on:
+            - api
+
     # Optional, to look at the database. Only starts when asked for by name.
     phpmyadmin:
         image: phpmyadmin:5
