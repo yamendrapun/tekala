@@ -18,7 +18,7 @@ Base address: `/api/v1`. Everything is JSON.
 
 ### Pagination
 
-Every list that can grow is sent in pages: products, reviews, orders, product ideas and all admin lists. Only categories and a customer's addresses come all at once, because there are only a few.
+Every list that can grow is sent in pages: products, reviews, orders, product ideas and all admin lists. Only categories, photo credits and a customer's addresses come all at once, because there are only a few.
 
 | Parameter | Notes |
 |---|---|
@@ -290,6 +290,7 @@ The shop only ships inside Japan. `prefecture` is the Japanese name, such as `Êù
 | `GET /products/{slug}/reviews` | Its reviews |
 | `POST /cart/quote` | Prices, shipping, tax and stock for the cart on the device |
 | `GET /product-ideas` | Crafts to vote for |
+| `GET /photo-credits` | Photographers and licences of the demo photos |
 
 ### Account
 

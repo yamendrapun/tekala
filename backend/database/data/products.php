@@ -14,40 +14,10 @@ return [
 
     'products' => [
         [
-            'slug' => 'dhaka-scarf', 'category' => 'textiles', 'origin' => 'nepal', 'price' => 4800, 'stock' => 8,
-            'name_en' => 'Dhaka scarf', 'name_ja' => 'ダカ織りのスカーフ',
-            'description_en' => 'A light cotton scarf in Dhaka (ढाका), the colourful patterned cloth that is also used for the traditional Nepali hat. Woven by hand.',
-            'description_ja' => 'ネパールの伝統的な帽子にも使われる、色鮮やかな模様織り「ダカ（ढाका）」のスカーフです。軽い綿を手織りしました。',
-        ],
-        [
             'slug' => 'tea-bowl', 'category' => 'tableware', 'origin' => 'japan', 'price' => 3200, 'stock' => 5,
             'name_en' => 'Tea bowl', 'name_ja' => '抹茶碗',
             'description_en' => 'A stoneware bowl for matcha (抹茶碗). Its wide shape leaves room for the whisk, and the glaze is a little different on each one.',
             'description_ja' => '茶せんを動かしやすい、口の広い陶器の抹茶碗です。釉薬の表情は一つひとつ少しずつ異なります。',
-        ],
-        [
-            'slug' => 'lokta-notebook', 'category' => 'paper', 'origin' => 'nepal', 'price' => 1400, 'stock' => 20,
-            'name_en' => 'Lokta notebook', 'name_ja' => 'ロクタ紙のノート',
-            'description_en' => 'A notebook of lokta (लोक्ता) paper, made by hand from the bark of a Himalayan shrub. The paper is strong and has visible fibres.',
-            'description_ja' => 'ヒマラヤの低木の樹皮から手すきで作られる「ロクタ（लोक्ता）紙」のノートです。丈夫で、繊維の風合いが楽しめます。',
-        ],
-        [
-            'slug' => 'tenugui-cloth', 'category' => 'textiles', 'origin' => 'japan', 'price' => 1200, 'stock' => 25,
-            'name_en' => 'Tenugui cloth', 'name_ja' => '手ぬぐい',
-            'description_en' => 'A thin cotton cloth (手ぬぐい) for the kitchen, for drying hands or as a wrap. The cut ends are left open, so that it dries quickly.',
-            'description_ja' => '台所でも、手ふきや包みものにも使える薄手の綿の手ぬぐいです。端は切りっぱなしなので、早く乾きます。',
-        ],
-        [
-            'slug' => 'felt-slippers', 'category' => 'home', 'origin' => 'nepal', 'price' => 3800, 'stock' => 10,
-            'name_en' => 'Felt slippers', 'name_ja' => 'フェルトのルームシューズ',
-            'description_en' => 'Warm slippers for the house, shaped by hand from wool felt. They become softer the more you wear them.',
-            'description_ja' => '羊毛フェルトを手作業で形にした、あたたかいルームシューズです。履くほどに足になじみます。',
-        ],
-        [
-            'slug' => 'indigo-furoshiki', 'category' => 'textiles', 'origin' => 'japan', 'price' => 3600, 'stock' => 9,
-            'name_en' => 'Indigo furoshiki', 'name_ja' => '藍染めの風呂敷',
-            'description_en' => 'A square wrapping cloth (風呂敷) dyed with indigo. Use it for a gift, a lunch box or as a small bag.',
-            'description_ja' => '藍で染めた風呂敷です。贈りものやお弁当を包んだり、結んで小さなバッグにしたりできます。',
         ],
         [
             'slug' => 'brass-oil-lamp', 'category' => 'home', 'origin' => 'nepal', 'price' => 5200, 'stock' => 4,
@@ -56,16 +26,22 @@ return [
             'description_ja' => 'ネパール語で「ディヨ（दियो）」と呼ばれる、真ちゅうの小さなランプです。光の祭り「ティハール」では、家々に灯りがともされます。',
         ],
         [
-            'slug' => 'washi-letter-set', 'category' => 'paper', 'origin' => 'japan', 'price' => 1100, 'stock' => 18,
-            'name_en' => 'Washi letter set', 'name_ja' => '和紙のレターセット',
-            'description_en' => 'Ten sheets and five envelopes of Japanese washi paper (和紙), with a soft surface that is pleasant to write on.',
-            'description_ja' => '便せん10枚と封筒5枚の和紙のレターセットです。やわらかな手ざわりで、書き心地のよい紙です。',
+            'slug' => 'indigo-furoshiki', 'category' => 'textiles', 'origin' => 'japan', 'price' => 3600, 'stock' => 9,
+            'name_en' => 'Indigo furoshiki', 'name_ja' => '藍染めの風呂敷',
+            'description_en' => 'A square wrapping cloth (風呂敷) dyed with indigo. Use it for a gift, a lunch box or as a small bag.',
+            'description_ja' => '藍で染めた風呂敷です。贈りものやお弁当を包んだり、結んで小さなバッグにしたりできます。',
         ],
         [
             'slug' => 'glass-bead-necklace', 'category' => 'accessories', 'origin' => 'nepal', 'price' => 2900, 'stock' => 12,
             'name_en' => 'Glass bead necklace', 'name_ja' => 'ガラスビーズのネックレス',
             'description_en' => 'Many thin strings of small glass beads, in the style of the Nepali pote (पोते). Threaded by hand.',
             'description_ja' => '小さなガラスビーズを何本もの糸に通した、ネパールの「ポテ（पोते）」風のネックレスです。一粒ずつ手で通しています。',
+        ],
+        [
+            'slug' => 'washi-letter-set', 'category' => 'paper', 'origin' => 'japan', 'price' => 1100, 'stock' => 18,
+            'name_en' => 'Washi letter set', 'name_ja' => '和紙のレターセット',
+            'description_en' => 'Ten sheets and five envelopes of Japanese washi paper (和紙), with a soft surface that is pleasant to write on.',
+            'description_ja' => '便せん10枚と封筒5枚の和紙のレターセットです。やわらかな手ざわりで、書き心地のよい紙です。',
         ],
         [
             'slug' => 'wooden-soup-bowl', 'category' => 'tableware', 'origin' => 'japan', 'price' => 2800, 'stock' => 14,
@@ -98,12 +74,6 @@ return [
             'description_ja' => '東北地方に伝わる木の人形です。ろくろで挽いた木地に、手描きで絵付けをしています。',
         ],
         [
-            'slug' => 'felt-ball-garland', 'category' => 'home', 'origin' => 'nepal', 'price' => 2200, 'stock' => 16,
-            'name_en' => 'Felt ball garland', 'name_ja' => 'フェルトボールのガーランド',
-            'description_en' => 'Thirty colourful wool balls on a two-metre string. Each ball is rolled by hand.',
-            'description_ja' => '色とりどりの羊毛ボール30個をつないだ、長さ2メートルのガーランドです。一つずつ手で丸めています。',
-        ],
-        [
             'slug' => 'chopsticks-for-two', 'category' => 'tableware', 'origin' => 'japan', 'price' => 1800, 'stock' => 22,
             'name_en' => 'Chopsticks for two', 'name_ja' => '夫婦箸',
             'description_en' => 'Two pairs of wooden chopsticks (夫婦箸) in slightly different lengths. A traditional gift for couples.',
@@ -120,12 +90,6 @@ return [
             'name_en' => 'Kintsugi-style plate', 'name_ja' => '金継ぎ風の平皿',
             'description_en' => 'A small plate with golden lines, inspired by kintsugi (金継ぎ), the art of repairing broken pottery beautifully.',
             'description_ja' => '割れた器を美しく直す「金継ぎ」から着想を得た、金色の線が入った小さな平皿です。',
-        ],
-        [
-            'slug' => 'lokta-gift-wrap', 'category' => 'paper', 'origin' => 'nepal', 'price' => 900, 'stock' => 40,
-            'name_en' => 'Lokta gift wrap', 'name_ja' => 'ロクタ紙の包装紙',
-            'description_en' => 'Three large sheets of handmade lokta (लोक्ता) paper with block-printed leaves. Strong enough to use again.',
-            'description_ja' => '木版で葉の模様を刷った、手すきのロクタ（लोक्ता）紙3枚セットです。丈夫なので、繰り返し使えます。',
         ],
         [
             'slug' => 'sashiko-coasters', 'category' => 'textiles', 'origin' => 'japan', 'price' => 2400, 'stock' => 11,
@@ -156,6 +120,42 @@ return [
             'name_en' => 'Temari charm', 'name_ja' => '手まりのチャーム',
             'description_en' => 'A small temari (手まり), a ball covered with patterns of coloured thread, on a cord for a bag or a key.',
             'description_ja' => '色糸で模様をかがった小さな手まりのチャームです。バッグや鍵につけてお楽しみください。',
+        ],
+        [
+            'slug' => 'felt-slippers', 'category' => 'home', 'origin' => 'nepal', 'price' => 3800, 'stock' => 10,
+            'name_en' => 'Felt slippers', 'name_ja' => 'フェルトのルームシューズ',
+            'description_en' => 'Warm slippers for the house, shaped by hand from wool felt. They become softer the more you wear them.',
+            'description_ja' => '羊毛フェルトを手作業で形にした、あたたかいルームシューズです。履くほどに足になじみます。',
+        ],
+        [
+            'slug' => 'tenugui-cloth', 'category' => 'textiles', 'origin' => 'japan', 'price' => 1200, 'stock' => 25,
+            'name_en' => 'Tenugui cloth', 'name_ja' => '手ぬぐい',
+            'description_en' => 'A thin cotton cloth (手ぬぐい) for the kitchen, for drying hands or as a wrap. The cut ends are left open, so that it dries quickly.',
+            'description_ja' => '台所でも、手ふきや包みものにも使える薄手の綿の手ぬぐいです。端は切りっぱなしなので、早く乾きます。',
+        ],
+        [
+            'slug' => 'dhaka-scarf', 'category' => 'textiles', 'origin' => 'nepal', 'price' => 4800, 'stock' => 8,
+            'name_en' => 'Dhaka scarf', 'name_ja' => 'ダカ織りのスカーフ',
+            'description_en' => 'A light cotton scarf in Dhaka (ढाका), the colourful patterned cloth that is also used for the traditional Nepali hat. Woven by hand.',
+            'description_ja' => 'ネパールの伝統的な帽子にも使われる、色鮮やかな模様織り「ダカ（ढाका）」のスカーフです。軽い綿を手織りしました。',
+        ],
+        [
+            'slug' => 'lokta-notebook', 'category' => 'paper', 'origin' => 'nepal', 'price' => 1400, 'stock' => 20,
+            'name_en' => 'Lokta notebook', 'name_ja' => 'ロクタ紙のノート',
+            'description_en' => 'A notebook of lokta (लोक्ता) paper, made by hand from the bark of a Himalayan shrub. The paper is strong and has visible fibres.',
+            'description_ja' => 'ヒマラヤの低木の樹皮から手すきで作られる「ロクタ（लोक्ता）紙」のノートです。丈夫で、繊維の風合いが楽しめます。',
+        ],
+        [
+            'slug' => 'felt-ball-garland', 'category' => 'home', 'origin' => 'nepal', 'price' => 2200, 'stock' => 16,
+            'name_en' => 'Felt ball garland', 'name_ja' => 'フェルトボールのガーランド',
+            'description_en' => 'Thirty colourful wool balls on a two-metre string. Each ball is rolled by hand.',
+            'description_ja' => '色とりどりの羊毛ボール30個をつないだ、長さ2メートルのガーランドです。一つずつ手で丸めています。',
+        ],
+        [
+            'slug' => 'lokta-gift-wrap', 'category' => 'paper', 'origin' => 'nepal', 'price' => 900, 'stock' => 40,
+            'name_en' => 'Lokta gift wrap', 'name_ja' => 'ロクタ紙の包装紙',
+            'description_en' => 'Three large sheets of handmade lokta (लोक्ता) paper with block-printed leaves. Strong enough to use again.',
+            'description_ja' => '木版で葉の模様を刷った、手すきのロクタ（लोक्ता）紙3枚セットです。丈夫なので、繰り返し使えます。',
         ],
     ],
 ];

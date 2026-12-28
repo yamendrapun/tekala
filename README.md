@@ -4,7 +4,7 @@ A demo online shop for handmade crafts from Nepal and Japan, in English and Japa
 
 **Te** (手) is "hand" in Japanese and **kala** (कला) is "art" in Nepali.
 
-> The project is just starting. The API has accounts, products, a pictures, a cart, orders, test payments, reviews, voting and the admin part. The website has the home page, the list with filters and search, the page of each craft and the login. The rest follows.
+> The project is just starting. The API has accounts, products, pictures, a cart, orders, test payments, reviews, voting and the admin part. The website has the home page, the list with filters and search, the page of each craft and the login. The rest follows.
 
 - [Architecture](docs/architecture.md)
 - [API design](docs/api.md)
@@ -27,7 +27,9 @@ docker compose exec api composer setup
 docker compose exec api php artisan db:seed
 ```
 
-The last command adds 24 crafts and two demo accounts, `customer@example.com` and `admin@example.com`, both with the password `password`.
+The last command adds 24 crafts with photos and two demo accounts, `customer@example.com` and `admin@example.com`, both with the password `password`.
+
+If you set up the project before it had photos, add them with `docker compose exec api php artisan db:seed --class=PhotoSeeder`.
 
 | Address | What it is |
 |---|---|
@@ -38,6 +40,10 @@ The last command adds 24 crafts and two demo accounts, `customer@example.com` an
 | <http://localhost:8112> | phpMyAdmin, after `docker compose up -d phpmyadmin`. Log in as `tekala` with the password `local-only` |
 
 To stop everything, run `docker compose --profile "*" down`. Adding `-v` deletes the database too.
+
+## Photos
+
+The photos are from [Wikimedia Commons](https://commons.wikimedia.org), [Unsplash](https://unsplash.com) and [Pexels](https://www.pexels.com), cropped and made smaller. They keep their own licences. The photographers and licences are in [`photos.php`](backend/database/data/photos.php) and on the page "Photo credits" of the website.
 
 ## Payments
 

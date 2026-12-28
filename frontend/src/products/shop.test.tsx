@@ -130,3 +130,30 @@ test('an unknown craft shows the not found page', async () => {
 
   expect(await screen.findByRole('heading', { name: "We can't find this page" })).toBeTruthy()
 })
+
+test('the footer leads to the photographers and licences', async () => {
+  fakeApi({
+    'GET /products?per_page=4': () => [200, page([])],
+    'GET /photo-credits': () => [
+      200,
+      {
+        data: [
+          {
+            description: 'A tea bowl',
+            title: 'Bowl 1',
+            author: 'Hana',
+            license: 'CC BY 4.0',
+            license_url: 'https://creativecommons.org/licenses/by/4.0/',
+            source_url: 'https://commons.wikimedia.org/wiki/File:Bowl_1.jpg',
+          },
+        ],
+      },
+    ],
+  })
+  open('/')
+  await userEvent.click(screen.getByRole('link', { name: 'Photo credits' }))
+
+  expect(await screen.findByText(/Hana/)).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Bowl 1' }).getAttribute('href')).toContain('commons.wikimedia.org')
+  expect(screen.getByRole('link', { name: 'CC BY 4.0' }).getAttribute('href')).toContain('creativecommons.org')
+})

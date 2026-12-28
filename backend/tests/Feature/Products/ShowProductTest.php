@@ -68,6 +68,6 @@ class ShowProductTest extends TestCase
 
         $this->getJson('/api/v1/products')
             ->assertJsonPath('meta.total', 24)
-            ->assertJsonPath('data.0.slug', 'dhaka-scarf');
+            ->assertJsonPath('data.0.slug', 'tea-bowl');
     }
 }
