@@ -149,7 +149,7 @@ Products that customers can vote for. Only the admin adds them.
 
 **Orders keep a copy of names, prices and the address.** An old order must not change when a product gets a new price or a customer moves.
 
-**The cart is in the session, not in a table.** Visitors can fill it before they log in. It holds only product ids and quantities, and the server looks up the prices. The cost is that a cart doesn't follow the customer to another device.
+**The cart is on the customer's device, not in a table.** Visitors can fill it before they log in, and a mobile app could do the same. It holds only product ids and quantities. The server looks up every price and checks the stock, both in the cart and again when the order is placed. The cost is that a cart doesn't follow the customer to another device.
 
 **Stock goes down when the order is placed, not when it is paid.** The server locks the product rows, checks the stock and creates the order in one transaction, so two people can't buy the last item. If the order isn't paid within 30 minutes (`expires_at`), it is cancelled and the stock goes back.
 
