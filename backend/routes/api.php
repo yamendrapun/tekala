@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\ProductIdeaController;
 use App\Http\Controllers\Api\StatusController;
 use App\Http\Controllers\Api\StripeWebhookController;
 use App\Http\Middleware\EnsureAdmin;
@@ -19,6 +20,7 @@ Route::get('status', StatusController::class);
 Route::get('categories', [CategoryController::class, 'index']);
 Route::get('products', [ProductController::class, 'index']);
 Route::get('products/{slug}', [ProductController::class, 'show']);
+Route::get('product-ideas', [ProductIdeaController::class, 'index']);
 Route::post('cart/quote', [CartController::class, 'quote']);
 
 Route::prefix('auth')->controller(AuthController::class)->group(function (): void {
@@ -45,6 +47,9 @@ Route::middleware('auth')->group(function (): void {
         Route::post('{number}/payment', 'pay');
         Route::post('{number}/cancel', 'cancel');
     });
+
+    Route::put('product-ideas/{id}/vote', [ProductIdeaController::class, 'vote'])->whereNumber('id');
+    Route::delete('product-ideas/{id}/vote', [ProductIdeaController::class, 'unvote'])->whereNumber('id');
 
     Route::prefix('admin')->middleware(EnsureAdmin::class)->group(function (): void {
         Route::get('overview', Admin\OverviewController::class);
@@ -74,6 +79,14 @@ Route::middleware('auth')->group(function (): void {
             Route::get('{number}', 'show');
             Route::post('{number}/ship', 'ship');
             Route::post('{number}/cancel', 'cancel');
+        });
+
+        Route::prefix('product-ideas')->controller(Admin\ProductIdeaController::class)->group(function (): void {
+            Route::get('', 'index');
+            Route::post('', 'store');
+            Route::get('{id}', 'show')->whereNumber('id');
+            Route::patch('{id}', 'update')->whereNumber('id');
+            Route::delete('{id}', 'destroy')->whereNumber('id');
         });
     });
 });

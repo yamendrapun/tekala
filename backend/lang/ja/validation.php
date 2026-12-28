@@ -61,6 +61,7 @@ return [
         'postal_code' => '郵便番号',
         'prefecture' => '都道府県',
         'price' => '価格',
+        'product_id' => '商品',
         'reason' => '理由',
         'search' => '検索キーワード',
         'slug' => 'URL用の名前',
