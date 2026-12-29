@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, test } from 'vitest'
 import { logOut } from '../lib/api'
@@ -94,7 +94,7 @@ test('an access token that is too old is replaced without the customer noticing'
   await userEvent.click(screen.getByRole('button', { name: 'Log in' }))
 
   expect(await screen.findByDisplayValue('Hana Sato')).toBeTruthy()
-  expect(requests).toEqual(['POST /auth/login', 'GET /me', 'POST /auth/refresh', 'GET /me'])
+  expect(requests.filter((name) => name !== 'GET /status')).toEqual(['POST /auth/login', 'GET /me', 'POST /auth/refresh', 'GET /me'])
 })
 
 test('a login that has ended leads to the login page', async () => {
@@ -145,4 +145,30 @@ test('the live demo says before the registration that accounts are deleted', asy
   open('/register')
 
   expect(await screen.findByText(/all accounts, orders and reviews are deleted/)).toBeTruthy()
+})
+
+test('a visitor of the live demo enters with one click', async () => {
+  fakeApi({
+    'GET /status': () => [200, { data: { is_demo: true } }],
+    'POST /auth/login': ({ body }) => {
+      expect(body).toEqual({ email: 'admin@example.com', password: 'password' })
+      return [200, loggedIn('first')]
+    },
+    'GET /me': () => [200, { data: hana }],
+  })
+  open('/login')
+
+  await userEvent.click(await screen.findByRole('button', { name: 'Enter as the admin' }))
+
+  expect(await screen.findByRole('heading', { name: 'My account' })).toBeTruthy()
+})
+
+test('a normal shop shows no demo accounts', async () => {
+  const requests = fakeApi({ 'GET /status': () => [200, { data: { is_demo: false } }] })
+  open('/login')
+
+  await screen.findByRole('heading', { name: 'Log in' })
+  await waitFor(() => expect(requests).toContain('GET /status'))
+
+  expect(screen.queryByRole('button', { name: 'Enter as the admin' })).toBeNull()
 })
