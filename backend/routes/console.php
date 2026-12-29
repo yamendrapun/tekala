@@ -9,6 +9,12 @@ Schedule::command('model:prune', ['--model' => [RefreshToken::class]])->daily();
 // Deletes links to a new password that are too old
 Schedule::command('auth:clear-resets')->daily();
 
+// Only in the live demo: deletes what visitors left, at night in Japan
+Schedule::command('demo:reset')
+    ->dailyAt('04:00')
+    ->timezone('Asia/Tokyo')
+    ->when(fn (): bool => config()->boolean('shop.demo'));
+
 // Gives the crafts of unpaid orders back to other customers
 Schedule::command('orders:cancel-expired')->everyMinute()->withoutOverlapping();
 

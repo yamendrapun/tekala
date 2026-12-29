@@ -232,7 +232,7 @@ A customer has one vote for each idea and can take it back. Both requests answer
 
 Every request looks up in the database if the account is an admin. The token doesn't say so, because an old token would keep the right for up to 15 minutes. Everybody else gets 403.
 
-**Demo accounts.** The live demo has `DEMO_MODE=true`, and everybody knows the password of `customer@example.com` and `admin@example.com`. These two can then look at everything, but every change to the account, its addresses or the admin part gives 409. The demo admin sees only the initials of other customers, without their email and address, and can search orders only by number. `is_demo` in the account tells the website to explain this. Other accounts keep all their rights.
+**Demo accounts.** The live demo has `DEMO_MODE=true`, and everybody knows the password of `customer@example.com` and `admin@example.com`. These two can then look at everything, but every change to the account, its addresses or the admin part gives 409. The demo admin sees only the initials of other customers, without their email and address, and can search orders only by number. `is_demo` in the account tells the website to explain this. Other accounts keep all their rights. Every night, the live demo deletes the accounts of all visitors, and all orders, reviews and votes.
 
 **Crafts.** A new craft is hidden and has a stock of 0. The admin gets both languages at once, such as `name_en` and `name_ja`, and finds crafts by `id`, because the slug can change. `GET /admin/products` takes the same parameters as the shop, and also `is_published` and `sort=stock`. A craft that was ordered can't be deleted, only hidden, or its history would be lost. A category with crafts can't be deleted either. Both give 409.
 
