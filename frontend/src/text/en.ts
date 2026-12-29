@@ -2,7 +2,7 @@ export const en = {
   skipToContent: 'Skip to the content',
   menu: 'Menu',
   language: 'Language',
-  demoNote: 'This is a demo shop. Nothing is really sold here.',
+  demoNote: 'This is a demo shop with made-up reviews. Nothing is really sold here.',
   photoCredits: 'Photo credits',
   photoCreditsNote:
     'The crafts in this shop are made up, so the photos show similar things. They come from Wikimedia Commons, Unsplash and Pexels. We cropped them and made them smaller, and each one keeps its licence. Thank you to everyone who shares their photos!',

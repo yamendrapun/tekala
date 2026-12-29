@@ -5,7 +5,7 @@ export const ja: typeof en = {
   skipToContent: '本文へ移動',
   menu: 'メニュー',
   language: '言語',
-  demoNote: 'これはデモショップです。実際の販売は行っていません。',
+  demoNote: 'これはデモサイトです。レビューは架空のもので、商品は実際には販売していません。',
   photoCredits: '写真のクレジット',
   photoCreditsNote:
     'このショップの商品は架空のもので、写真は似たものを使用しています。写真はWikimedia Commons、Unsplash、Pexelsのものを、切り抜きと縮小をして、元のライセンスのまま掲載しています。写真を公開してくださっている皆さまに感謝します。',

@@ -19,7 +19,7 @@ class DemoPhotoTest extends TestCase
         Storage::fake('public');
         $this->seed();
         // The demo accounts can't add an address in the live demo
-        $this->assertSame(2, User::has('addresses', '=', 1)->count());
+        $this->assertSame(2, User::whereIn('email', config()->array('shop.demo_accounts'))->has('addresses', '=', 1)->count());
         $this->seed(PhotoSeeder::class);
 
         // All 24 crafts and 6 ideas, each in two sizes
