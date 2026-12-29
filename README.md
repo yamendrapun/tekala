@@ -1,21 +1,49 @@
 # Tekala (テカラ)
 
-A demo online shop for handmade crafts from Nepal and Japan, in English and Japanese. Customers can buy with test payments and vote for the products the shop should bring next.
+A demo online shop for handmade crafts from Nepal and Japan, in English and Japanese. A Laravel API and a React website, built as a portfolio project.
 
 **Te** (手) is "hand" in Japanese and **kala** (कला) is "art" in Nepali.
 
-> The project is not finished yet. The API has accounts, products, pictures, a cart, orders, test payments, reviews, voting and the admin part. The website has the home page, the list with filters and search, the page of each craft with its reviews, the voting page, the cart, the checkout with a test payment, the login, and the customer's own orders, addresses and account. The admin has an overview, the orders, the reviews, the crafts with their pictures and stock, the categories and the votes. A live demo follows.
+![The home page with the newest crafts](docs/images/home.webp)
 
-- [Architecture](docs/architecture.md)
-- [API design](docs/api.md)
-- [Database design](docs/database.md)
-- [Screens](docs/screens.md)
+## What you can do
 
-## Tools
+- **Shop:** search and filter the crafts, fill a cart, and pay with a test card. No real money is ever moved.
+- **Review:** customers can review the crafts that they bought.
+- **Vote:** customers choose which crafts the shop should bring next, and get an email when one arrives.
+- **Manage:** the admin ships and refunds orders, and looks after crafts, pictures, stock, votes and reviews.
 
-- **Backend:** Laravel 13 API with JWT login, PHP 8.5, MySQL 9.7
+| A craft | The cart |
+|---|---|
+| ![A tea bowl with its price, stock and rating](docs/images/craft.webp) | ![The cart with shipping, tax and total](docs/images/cart.webp) |
+| **The vote** | **The shop in Japanese** |
+| ![Three crafts that customers can vote for](docs/images/vote.webp) | ![The list of crafts with filters, in Japanese](docs/images/shop-japanese.webp) |
+| **Admin: overview** | **Admin: orders** |
+| ![Sales, orders to ship and crafts with low stock](docs/images/admin.webp) | ![The list of orders with search and filters](docs/images/admin-orders.webp) |
+
+On a phone:
+
+| Home | Cart | Reviews |
+|---|---|---|
+| ![The home page on a phone](docs/images/phone-home.webp) | ![The cart on a phone](docs/images/phone-cart.webp) | ![Reviews in Japanese and English on a phone](docs/images/phone-reviews.webp) |
+
+## Built with
+
+- **Backend:** Laravel 13, PHP 8.5, MySQL 9.7, JWT login, Stripe
 - **Frontend:** React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS
+- **Quality:** PHPUnit, Larastan, Pint, Vitest and oxlint, run by GitHub Actions for every pull request
 - Docker for everything
+
+## Worth a look in the code
+
+- **The last item is never sold twice.** An order locks its crafts in the database until it is saved, and every change of a stock number is written to a history. See [`PlaceOrder.php`](backend/app/Actions/Orders/PlaceOrder.php) and [`ChangeStock.php`](backend/app/Actions/Stock/ChangeStock.php).
+- **A stolen login ends itself.** The access token lives only in memory, and each refresh token works once. If an old one is used again later, the whole login ends. See [`RotateRefreshToken.php`](backend/app/Actions/Auth/RotateRefreshToken.php).
+- **Only Stripe can mark an order as paid.** The website can't, and a repeated message from Stripe changes nothing. See [`MarkOrderPaid.php`](backend/app/Actions/Orders/MarkOrderPaid.php).
+- **The API is ready for a mobile app.** It has versions, pages and clear errors, and doesn't depend on the website. See the [API design](docs/api.md).
+- **A new admin address can't be left open by mistake.** A test goes through the real list of addresses. See [`AdminAccessTest.php`](backend/tests/Feature/Admin/AdminAccessTest.php).
+- **A public demo stays safe.** Demo accounts can look at everything but not change it, and what visitors leave is deleted every night. See [`ResetDemo.php`](backend/app/Actions/ResetDemo.php).
+
+More about the design: [architecture](docs/architecture.md), [API](docs/api.md), [database](docs/database.md) and [screens](docs/screens.md).
 
 ## Setup
 
