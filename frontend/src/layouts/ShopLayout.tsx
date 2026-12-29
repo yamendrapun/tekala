@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
-import { Link, Outlet, ScrollRestoration, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { useAuth } from '../auth/auth-context'
 import { useCart } from '../cart/cart'
 import { shopAddress } from '../products/filters'
@@ -110,6 +110,11 @@ function ShopLinks() {
             </Link>
           </li>
         ))}
+        <li>
+          <NavLink to="/vote" className={menuLink}>
+            {text.vote}
+          </NavLink>
+        </li>
       </ul>
     </nav>
   )
@@ -135,7 +140,7 @@ function SearchBox() {
         aria-label={text.searchLabel}
         defaultValue={search}
         maxLength={100}
-        className="w-full min-w-0 rounded-l-lg border border-stone-400 bg-white px-3 py-2 lg:w-44"
+        className="w-full min-w-0 rounded-l-lg border border-stone-400 bg-white px-3 py-2 lg:w-36 xl:w-44"
       />
       <button type="submit" className="shrink-0 rounded-r-lg border border-l-0 border-stone-400 bg-stone-100 px-3 hover:bg-stone-200">
         {text.search}

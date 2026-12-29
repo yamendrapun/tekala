@@ -88,10 +88,16 @@ class VotingTest extends TestCase
     {
         $product = Product::factory()->soldOut()->create(['slug' => 'jug']);
         ProductIdea::factory()->for($product)->create(['status' => IdeaStatus::InShop]);
-        $this->getJson('/api/v1/products/jug')->assertOk()->assertJsonPath('data.product_idea_id', null);
+        $this->getJson('/api/v1/products/jug')->assertOk()->assertJsonPath('data.product_idea', null);
 
         $idea = ProductIdea::factory()->for($product)->create();
-        $this->getJson('/api/v1/products/jug')->assertJsonPath('data.product_idea_id', $idea->id);
+        $this->getJson('/api/v1/products/jug')->assertJsonPath('data.product_idea.id', $idea->id)
+            ->assertJsonPath('data.product_idea.votes_count', 0)
+            ->assertJsonPath('data.product_idea.has_voted', null);
+
+        $this->actingAs(User::factory()->create())->putJson("/api/v1/product-ideas/$idea->id/vote")->assertOk();
+        $this->getJson('/api/v1/products/jug')->assertJsonPath('data.product_idea.votes_count', 1)
+            ->assertJsonPath('data.product_idea.has_voted', true);
         $this->getJson('/api/v1/product-ideas')->assertJsonPath('data.0.product_slug', 'jug');
 
         // The shop must not show that a hidden craft exists

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { AddToCart } from '../cart/AddToCart'
 import { LoadError } from '../components/LoadError'
+import { VoteButton } from '../ideas/VoteButton'
 import { ApiError } from '../lib/api'
 import { useApi } from '../lib/useApi'
 import { usePageTitle } from '../lib/usePageTitle'
@@ -68,6 +69,13 @@ function Details({ product }: { product: ProductDetail }) {
           </p>
 
           <AddToCart product={product} />
+          {product.stock === 0 && product.product_idea && (
+            <section className="mt-6 max-w-md rounded-lg border border-stone-200 bg-white p-5">
+              <h2 className="text-xl font-bold">{text.bringItBack}</h2>
+              <p className="mt-1 mb-4 text-stone-700">{text.bringItBackNote}</p>
+              <VoteButton idea={product.product_idea} />
+            </section>
+          )}
 
           <p className="mt-6 max-w-prose leading-relaxed whitespace-pre-line text-stone-800">{product.description}</p>
         </div>

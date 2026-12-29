@@ -18,6 +18,7 @@ import { ProductPage } from './pages/ProductPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
 import { ShopPage } from './pages/ShopPage'
+import { VotePage } from './pages/VotePage'
 
 export const routes: RouteObject[] = [
   {
@@ -26,6 +27,7 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: 'products', element: <ShopPage /> },
       { path: 'products/:slug', element: <ProductPage /> },
+      { path: 'vote', element: <VotePage /> },
       { path: 'cart', element: <CartPage /> },
       { path: 'photo-credits', element: <PhotoCreditsPage /> },
       { path: 'login', element: <LoginPage /> },
