@@ -59,7 +59,7 @@ function Header() {
           </button>
         </div>
 
-        <div id="menu" className={`pb-3 lg:flex lg:flex-1 lg:items-center lg:gap-4 lg:pb-0 ${isOpen ? '' : 'hidden'}`}>
+        <div id="menu" className={`pb-3 lg:flex lg:min-w-0 lg:flex-1 lg:items-center lg:gap-4 lg:pb-0 ${isOpen ? '' : 'hidden'}`}>
           <ShopLinks />
           <SearchBox />
           <LanguageSwitch />
@@ -76,13 +76,13 @@ function CartLink() {
 
   // Always visible: next to the menu button on a phone, at the end on a wide screen
   return (
-    <Link to="/cart" className="px-3 py-3 font-medium hover:underline lg:order-last lg:-mr-2 lg:px-2">
+    <Link to="/cart" className="px-3 py-3 font-medium whitespace-nowrap hover:underline lg:order-last lg:-mr-2 lg:px-2">
       {text.cart(count)}
     </Link>
   )
 }
 
-const menuLink = 'block py-3 hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-orange-900 lg:px-2'
+const menuLink = 'block py-3 whitespace-nowrap hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-orange-900 lg:px-2'
 
 function ShopLinks() {
   const text = useText()
@@ -133,7 +133,7 @@ function SearchBox() {
 
   return (
     // The key shows the right words after the back button
-    <form key={search} role="search" onSubmit={submit} className="my-2 flex lg:my-0 lg:ml-auto">
+    <form key={search} role="search" onSubmit={submit} className="my-2 flex min-w-0 lg:my-0 lg:ml-auto">
       <input
         type="search"
         name="search"
@@ -162,7 +162,7 @@ function LanguageSwitch() {
           lang={language}
           aria-pressed={locale === language}
           onClick={() => setLocale(language)}
-          className="py-3 pr-4 text-stone-600 hover:underline aria-pressed:font-semibold aria-pressed:text-stone-900 lg:px-1.5"
+          className="py-3 pr-4 whitespace-nowrap text-stone-600 hover:underline aria-pressed:font-semibold aria-pressed:text-stone-900 lg:px-1.5"
         >
           {language === 'en' ? 'English' : '日本語'}
         </button>
@@ -190,6 +190,11 @@ function AccountLinks() {
   return (
     <div className="lg:flex lg:items-center">
       {isError && <p role="alert">{text.pleaseTryAgain}</p>}
+      {user.is_admin && (
+        <Link to="/admin" className={menuLink}>
+          {text.admin}
+        </Link>
+      )}
       <Link to="/account" className={menuLink}>
         {text.myAccount}
       </Link>

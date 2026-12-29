@@ -10,10 +10,12 @@ type Props = {
   question: string
   yes: string
   onConfirm: () => Promise<void>
+  /** Looks like the most important button of the page */
+  isMain?: boolean
 }
 
 /** For things that can't be undone. Asks once more, right where the button was. */
-export function ConfirmButton({ label, fullLabel, question, yes, onConfirm }: Props) {
+export function ConfirmButton({ label, fullLabel, question, yes, onConfirm, isMain = false }: Props) {
   const text = useText()
   const [isAsking, setIsAsking] = useState(false)
   const { mutate, isPending, error, reset } = useMutation({ mutationFn: onConfirm, onSettled: () => setIsAsking(false) })
@@ -28,7 +30,7 @@ export function ConfirmButton({ label, fullLabel, question, yes, onConfirm }: Pr
             reset()
             setIsAsking(true)
           }}
-          className="py-2.5 text-stone-700 underline"
+          className={isMain ? 'button-main' : 'py-2.5 text-stone-700 underline'}
         >
           {label}
         </button>

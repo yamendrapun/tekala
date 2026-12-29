@@ -22,6 +22,8 @@ The sketches are made in [screens.html](screens.html).
 - **The page says why there is no form for a review.** A visitor can log in, and everybody else reads that only buyers can write one.
 - **After a vote, the list keeps its order.** Otherwise the card would jump away from under the mouse. The new order comes with the next visit.
 - **A sold-out craft has the vote on its own page.** The customer doesn't have to look for it on the voting page.
+- **Shipping and paying back ask once more.** Both send an email or money and can't be undone, so the question names the amount.
+- **A customer who opens an admin page sees "page not found".** The API refuses the request in any case.
 - **Visitors can fill the cart, but need an account to order.** This keeps orders, reviews and votes with one person.
 - **An unpaid order has a "Pay now" button.** Closing the payment page by mistake doesn't lose the order.
 - **The checkout says that it is a demo.** Nobody should think that they are really buying something.

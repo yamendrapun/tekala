@@ -1,17 +1,15 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { Totals } from '../cart/Totals'
 import { ConfirmButton } from '../components/ConfirmButton'
 import { ErrorNote } from '../components/ErrorNote'
 import { LoadError } from '../components/LoadError'
 import { api, ApiError } from '../lib/api'
 import { useApi } from '../lib/useApi'
 import { usePageTitle } from '../lib/usePageTitle'
-import { AddressText } from '../orders/AddressText'
+import { OrderContents } from '../orders/OrderContents'
 import { leaveTo, paymentPage } from '../orders/payment'
 import type { Order } from '../orders/types'
-import { yen } from '../products/price'
 import { useLocale, useText } from '../text/locale'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -79,25 +77,7 @@ function Details({ order, isBackFromPayment, isWaiting }: Props) {
 
       {order.status === 'pending' && !isBackFromPayment && <PayNow order={order} />}
 
-      <section className="mt-8 rounded-lg border border-stone-200 bg-white p-5">
-        <h2 className="mb-4 text-xl font-bold">{text.yourOrder}</h2>
-        <ul className="mb-4 space-y-2 border-b border-stone-300 pb-4">
-          {order.items.map((item, index) => (
-            <li key={index} className="flex justify-between gap-4">
-              <span>
-                {item.quantity} × {item.name}
-              </span>
-              <span>{yen(item.total)}</span>
-            </li>
-          ))}
-        </ul>
-        <Totals totals={order} />
-      </section>
-
-      <section className="mt-6 rounded-lg border border-stone-200 bg-white p-5">
-        <h2 className="mb-3 text-xl font-bold">{text.sentTo}</h2>
-        <AddressText address={order.address} />
-      </section>
+      <OrderContents order={order} title={text.yourOrder} />
     </div>
   )
 }
