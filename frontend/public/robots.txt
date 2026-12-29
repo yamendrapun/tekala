@@ -1,0 +1,3 @@
+# The admin pages need a login, so there is nothing to find
+User-agent: *
+Disallow: /admin

@@ -8,6 +8,7 @@ import { AccountPage } from './pages/AccountPage'
 import { AddressesPage } from './pages/AddressesPage'
 import { CartPage } from './pages/CartPage'
 import { CheckoutPage } from './pages/CheckoutPage'
+import { ErrorPage } from './pages/ErrorPage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
 import { GoodbyePage } from './pages/GoodbyePage'
 import { HomePage } from './pages/HomePage'
@@ -38,60 +39,67 @@ import { OverviewPage } from './pages/admin/OverviewPage'
 export const routes: RouteObject[] = [
   {
     element: <ShopLayout />,
+    errorElement: <ErrorPage />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: 'products', element: <ShopPage /> },
-      { path: 'products/:slug', element: <ProductPage /> },
-      { path: 'vote', element: <VotePage /> },
-      { path: 'cart', element: <CartPage /> },
-      { path: 'photo-credits', element: <PhotoCreditsPage /> },
-      { path: 'login', element: <LoginPage /> },
-      { path: 'register', element: <RegisterPage /> },
-      { path: 'forgot-password', element: <ForgotPasswordPage /> },
-      { path: 'reset-password', element: <ResetPasswordPage /> },
-      { path: 'goodbye', element: <GoodbyePage /> },
       {
-        element: <RequireLogin />,
+        // Inside the layout, so that the menu still works after a bug on one page
+        errorElement: <ErrorPage />,
         children: [
+          { index: true, element: <HomePage /> },
+          { path: 'products', element: <ShopPage /> },
+          { path: 'products/:slug', element: <ProductPage /> },
+          { path: 'vote', element: <VotePage /> },
+          { path: 'cart', element: <CartPage /> },
+          { path: 'photo-credits', element: <PhotoCreditsPage /> },
+          { path: 'login', element: <LoginPage /> },
+          { path: 'register', element: <RegisterPage /> },
+          { path: 'forgot-password', element: <ForgotPasswordPage /> },
+          { path: 'reset-password', element: <ResetPasswordPage /> },
+          { path: 'goodbye', element: <GoodbyePage /> },
           {
-            element: <AccountLayout />,
+            element: <RequireLogin />,
             children: [
-              { path: 'orders', element: <OrdersPage /> },
-              { path: 'addresses', element: <AddressesPage /> },
-              { path: 'account', element: <AccountPage /> },
-            ],
-          },
-          { path: 'checkout', element: <CheckoutPage /> },
-          { path: 'orders/:number', element: <OrderPage /> },
-          {
-            path: 'admin',
-            element: <AdminLayout />,
-            children: [
-              { index: true, element: <OverviewPage /> },
-              { path: 'orders', element: <AdminOrdersPage /> },
-              { path: 'orders/:number', element: <AdminOrderPage /> },
-              { path: 'reviews', element: <AdminReviewsPage /> },
-              { path: 'crafts', element: <CraftsPage /> },
-              { path: 'crafts/new', element: <NewCraftPage /> },
               {
-                path: 'crafts/:id',
-                element: <CraftLayout />,
+                element: <AccountLayout />,
                 children: [
-                  { index: true, element: <CraftPage /> },
-                  { path: 'pictures', element: <CraftPicturesPage /> },
-                  { path: 'stock', element: <CraftStockPage /> },
+                  { path: 'orders', element: <OrdersPage /> },
+                  { path: 'addresses', element: <AddressesPage /> },
+                  { path: 'account', element: <AccountPage /> },
                 ],
               },
-              { path: 'categories', element: <CategoriesPage /> },
-              { path: 'ideas', element: <IdeasPage /> },
-              { path: 'ideas/new', element: <NewIdeaPage /> },
-              { path: 'ideas/:id', element: <IdeaPage /> },
-              { path: '*', element: <NotFoundPage /> },
+              { path: 'checkout', element: <CheckoutPage /> },
+              { path: 'orders/:number', element: <OrderPage /> },
+              {
+                path: 'admin',
+                element: <AdminLayout />,
+                children: [
+                  { index: true, element: <OverviewPage /> },
+                  { path: 'orders', element: <AdminOrdersPage /> },
+                  { path: 'orders/:number', element: <AdminOrderPage /> },
+                  { path: 'reviews', element: <AdminReviewsPage /> },
+                  { path: 'crafts', element: <CraftsPage /> },
+                  { path: 'crafts/new', element: <NewCraftPage /> },
+                  {
+                    path: 'crafts/:id',
+                    element: <CraftLayout />,
+                    children: [
+                      { index: true, element: <CraftPage /> },
+                      { path: 'pictures', element: <CraftPicturesPage /> },
+                      { path: 'stock', element: <CraftStockPage /> },
+                    ],
+                  },
+                  { path: 'categories', element: <CategoriesPage /> },
+                  { path: 'ideas', element: <IdeasPage /> },
+                  { path: 'ideas/new', element: <NewIdeaPage /> },
+                  { path: 'ideas/:id', element: <IdeaPage /> },
+                  { path: '*', element: <NotFoundPage /> },
+                ],
+              },
             ],
           },
+          { path: '*', element: <NotFoundPage /> },
         ],
       },
-      { path: '*', element: <NotFoundPage /> },
     ],
   },
 ]

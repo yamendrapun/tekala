@@ -33,7 +33,10 @@ export function VotePage() {
       </div>
 
       {ideas.isPending ? (
-        <p role="status">{text.loading}</p>
+        // As tall as the list, or the footer would jump down
+        <p role="status" className="min-h-screen">
+          {text.loading}
+        </p>
       ) : ideas.isError ? (
         <LoadError error={ideas.error} onRetry={ideas.refetch} />
       ) : ideas.data.data.length === 0 ? (

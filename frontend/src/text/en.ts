@@ -310,5 +310,6 @@ export const en = {
   noConnection: 'We could not reach the shop. Please try again.',
   loadFailed: 'We could not load this.',
   notFound: "We can't find this page",
+  pageBroken: 'Sorry, something went wrong on this page',
   toHome: 'Go to the home page',
 }

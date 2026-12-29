@@ -44,6 +44,7 @@ export function ShopPage() {
         </aside>
 
         <section className="mt-6 lg:mt-0">
+          <h2 className="sr-only">{text.crafts}</h2>
           <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
             <div className="flex flex-wrap items-center gap-x-4">
               <p role="status">{products.data && text.craftsFound(products.data.meta.total)}</p>
