@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router'
 import { RequireLogin } from './auth/RequireLogin'
 import { AccountLayout } from './layouts/AccountLayout'
+import { AdminLayout } from './layouts/AdminLayout'
 import { ShopLayout } from './layouts/ShopLayout'
 import { AccountPage } from './pages/AccountPage'
 import { AddressesPage } from './pages/AddressesPage'
@@ -19,6 +20,10 @@ import { RegisterPage } from './pages/RegisterPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
 import { ShopPage } from './pages/ShopPage'
 import { VotePage } from './pages/VotePage'
+import { AdminOrderPage } from './pages/admin/AdminOrderPage'
+import { AdminOrdersPage } from './pages/admin/AdminOrdersPage'
+import { AdminReviewsPage } from './pages/admin/AdminReviewsPage'
+import { OverviewPage } from './pages/admin/OverviewPage'
 
 export const routes: RouteObject[] = [
   {
@@ -48,6 +53,17 @@ export const routes: RouteObject[] = [
           },
           { path: 'checkout', element: <CheckoutPage /> },
           { path: 'orders/:number', element: <OrderPage /> },
+          {
+            path: 'admin',
+            element: <AdminLayout />,
+            children: [
+              { index: true, element: <OverviewPage /> },
+              { path: 'orders', element: <AdminOrdersPage /> },
+              { path: 'orders/:number', element: <AdminOrderPage /> },
+              { path: 'reviews', element: <AdminReviewsPage /> },
+              { path: '*', element: <NotFoundPage /> },
+            ],
+          },
         ],
       },
       { path: '*', element: <NotFoundPage /> },

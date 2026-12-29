@@ -1,9 +1,9 @@
-import { useLocale, useText } from '../text/locale'
+import { Time } from '../components/Time'
+import { useText } from '../text/locale'
 import type { Review } from './types'
 
-export function ReviewText({ review }: { review: Review }) {
+export function ReviewText({ review }: { review: Omit<Review, 'is_mine'> }) {
   const text = useText()
-  const date = new Date(review.created_at).toLocaleDateString(useLocale(), { dateStyle: 'medium' })
 
   return (
     <>
@@ -17,7 +17,7 @@ export function ReviewText({ review }: { review: Review }) {
       {review.comment && <p className="mt-1 max-w-prose leading-relaxed whitespace-pre-line wrap-anywhere">{review.comment}</p>}
       <p className="mt-1 text-sm text-stone-600">
         {review.author && `${review.author} · `}
-        <time dateTime={review.created_at}>{date}</time>
+        <Time value={review.created_at} />
       </p>
     </>
   )

@@ -1,10 +1,12 @@
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 import { LoadError } from '../components/LoadError'
 import { Pagination } from '../components/Pagination'
+import { Tabs } from '../components/Tabs'
 import { IdeaCard } from '../ideas/IdeaCard'
 import type { Idea } from '../ideas/types'
 import { useApi } from '../lib/useApi'
 import { usePageTitle } from '../lib/usePageTitle'
+import { withQuery } from '../lib/withQuery'
 import type { Page } from '../products/types'
 import { useText } from '../text/locale'
 
@@ -12,13 +14,13 @@ export function VotePage() {
   const text = useText()
   const [params] = useSearchParams()
   const isInShop = params.get('status') === 'in_shop'
-  const page = Number(params.get('page')) || 1
-  const ideas = useApi<Page<Idea>>(`/product-ideas${queryOf(isInShop, page)}`, { keepPrevious: true, isPersonal: true })
+  const status = isInShop ? 'in_shop' : null
+  const ideas = useApi<Page<Idea>>(withQuery('/product-ideas', { status, page: params.get('page') }), { keepPrevious: true, isPersonal: true })
   usePageTitle(text.voteTitle)
 
   const tabs = [
-    { isInShop: false, label: text.voteNow },
-    { isInShop: true, label: text.alreadyInShop },
+    { to: '/vote', label: text.voteNow, isCurrent: !isInShop },
+    { to: '/vote?status=in_shop', label: text.alreadyInShop, isCurrent: isInShop },
   ]
 
   return (
@@ -26,21 +28,9 @@ export function VotePage() {
       <h1 className="text-3xl font-bold sm:text-4xl">{text.voteTitle}</h1>
       <p className="mt-3 max-w-prose text-stone-700">{text.voteIntro}</p>
 
-      <nav aria-label={text.voteTitle} className="mt-6 mb-8 border-b border-stone-200">
-        <ul className="flex flex-wrap gap-x-6">
-          {tabs.map((tab) => (
-            <li key={tab.label}>
-              <Link
-                to={`/vote${queryOf(tab.isInShop)}`}
-                aria-current={tab.isInShop === isInShop ? 'page' : undefined}
-                className="block py-3 hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-orange-900"
-              >
-                {tab.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <div className="mt-6 mb-8">
+        <Tabs label={text.voteTitle} tabs={tabs} />
+      </div>
 
       {ideas.isPending ? (
         <p role="status">{text.loading}</p>
@@ -60,16 +50,10 @@ export function VotePage() {
           <Pagination
             current={ideas.data.meta.current_page}
             last={ideas.data.meta.last_page}
-            addressOf={(page) => `/vote${queryOf(isInShop, page)}`}
+            addressOf={(page) => withQuery('/vote', { status, page })}
           />
         </>
       )}
     </>
   )
-}
-
-/** The same for the page and for the API */
-function queryOf(isInShop: boolean, page = 1): string {
-  const query = new URLSearchParams({ ...(isInShop && { status: 'in_shop' }), ...(page > 1 && { page: String(page) }) })
-  return query.size ? `?${query}` : ''
 }
