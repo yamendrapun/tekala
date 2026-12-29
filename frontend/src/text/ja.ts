@@ -313,5 +313,6 @@ export const ja: typeof en = {
   noConnection: 'ショップに接続できませんでした。もう一度お試しください。',
   loadFailed: '読み込めませんでした。',
   notFound: 'ページが見つかりません',
+  pageBroken: '申し訳ありません。このページでエラーが発生しました',
   toHome: 'ホームへ戻る',
 }

@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { useAuth } from '../auth/auth-context'
 import { useCart } from '../cart/cart'
@@ -8,6 +8,7 @@ import { setLocale, useLocale, useText } from '../text/locale'
 
 export function ShopLayout() {
   const text = useText()
+  const content = useFocusOnNewPage()
 
   return (
     <div className="flex min-h-screen flex-col bg-stone-50 text-stone-900">
@@ -16,7 +17,12 @@ export function ShopLayout() {
       </a>
       <Header />
 
-      <main id="content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:py-10">
+      <main
+        ref={content}
+        id="content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 outline-none sm:py-10"
+      >
         <Outlet />
       </main>
 
@@ -31,6 +37,28 @@ export function ShopLayout() {
       <ScrollRestoration />
     </div>
   )
+}
+
+/**
+ * A browser starts at the top of a new page, but here only a part of the page changes. Without this,
+ * the keyboard would stay at the old link, and a screen reader would say nothing.
+ */
+function useFocusOnNewPage() {
+  const content = useRef<HTMLElement>(null)
+  const { pathname } = useLocation()
+  const [params] = useSearchParams()
+  // A filter or a tab changes only the list, and the keyboard should stay there
+  const page = `${pathname} ${params.get('page') ?? 1}`
+  const lastPage = useRef(page)
+
+  useEffect(() => {
+    if (lastPage.current === page) return
+    lastPage.current = page
+    // ScrollRestoration takes care of the scrolling
+    content.current?.focus({ preventScroll: true })
+  }, [page])
+
+  return content
 }
 
 function Header() {
