@@ -14,10 +14,14 @@
 /.zed
 /auth.json
 /node_modules
+/public/assets
 /public/build
+/public/favicon.svg
 /public/fonts-manifest.dev.json
 /public/hot
+/public/robots.txt
 /public/storage
+/resources/website.html
 /storage/*.key
 /storage/pail
 /vendor

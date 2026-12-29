@@ -43,7 +43,7 @@ On a phone:
 - **A new admin address can't be left open by mistake.** A test goes through the real list of addresses. See [`AdminAccessTest.php`](backend/tests/Feature/Admin/AdminAccessTest.php).
 - **A public demo stays safe.** Demo accounts can look at everything but not change it, and what visitors leave is deleted every night. See [`ResetDemo.php`](backend/app/Actions/ResetDemo.php).
 
-More about the design: [architecture](docs/architecture.md), [API](docs/api.md), [database](docs/database.md) and [screens](docs/screens.md).
+More about the design: [architecture](docs/architecture.md), [API](docs/api.md), [database](docs/database.md), [screens](docs/screens.md) and [live demo](docs/live-demo.md).
 
 ## Setup
 

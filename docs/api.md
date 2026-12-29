@@ -285,7 +285,7 @@ The shop only ships inside Japan. `prefecture` is the Japanese name, such as `Êù
 
 | Request | What it does |
 |---|---|
-| `GET /status` | Shows if the API works |
+| `GET /status` | Shows if the API works, and with `is_demo` if this is the live demo |
 | `GET /categories` | All categories |
 | `GET /products` | Crafts, with filters, search and sorting |
 | `GET /products/{slug}` | One craft |

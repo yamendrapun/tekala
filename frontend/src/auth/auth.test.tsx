@@ -139,3 +139,10 @@ test('a new customer creates an account', async () => {
 
   expect(await screen.findByRole('heading', { name: 'My account' })).toBeTruthy()
 })
+
+test('the live demo says before the registration that accounts are deleted', async () => {
+  fakeApi({ 'GET /status': () => [200, { data: { is_demo: true } }] })
+  open('/register')
+
+  expect(await screen.findByText(/all accounts, orders and reviews are deleted/)).toBeTruthy()
+})

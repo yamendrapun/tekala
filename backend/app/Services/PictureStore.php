@@ -36,8 +36,8 @@ class PictureStore
         $path = $folder.'/'.Str::lower((string) Str::ulid()).'.webp';
         $large = $this->upright($this->shrink($picture, self::LARGE), $file);
 
-        Storage::disk('public')->put($path, $this->webp($large));
-        Storage::disk('public')->put(self::small($path), $this->webp($this->shrink($large, self::SMALL)));
+        $this->put($path, $large);
+        $this->put(self::small($path), $this->shrink($large, self::SMALL));
 
         return $path;
     }
@@ -63,6 +63,14 @@ class PictureStore
     private static function small(string $path): string
     {
         return Str::replaceLast('.', '-small.', $path);
+    }
+
+    private function put(string $path, GdImage $picture): void
+    {
+        // Online storage may only answer "false" when something goes wrong
+        if (! Storage::disk('public')->put($path, $this->webp($picture))) {
+            throw new RuntimeException('The picture could not be saved.');
+        }
     }
 
     private function shrink(GdImage $picture, int $longestSide): GdImage

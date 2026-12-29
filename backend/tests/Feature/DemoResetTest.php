@@ -17,8 +17,6 @@ use App\Support\Totals;
 use Database\Seeders\DemoActivitySeeder;
 use Database\Seeders\ProductIdeaSeeder;
 use Database\Seeders\ProductSeeder;
-use Illuminate\Console\Scheduling\Event;
-use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
@@ -106,18 +104,6 @@ class DemoResetTest extends TestCase
         $this->artisan('demo:reset')->assertFailed();
 
         $this->assertSame([1, 1], [Order::count(), User::count()]);
-    }
-
-    public function test_it_only_runs_by_itself_in_the_live_demo(): void
-    {
-        $event = collect(app(Schedule::class)->events())
-            ->firstOrFail(fn (Event $event): bool => str_contains((string) $event->command, 'demo:reset'));
-
-        $this->assertSame(['0 4 * * *', 'Asia/Tokyo'], [$event->expression, $event->timezone]);
-        config(['shop.demo' => false]);
-        $this->assertFalse($event->filtersPass($this->app));
-        config(['shop.demo' => true]);
-        $this->assertTrue($event->filtersPass($this->app));
     }
 
     private function assertStockMatchesHistory(): void

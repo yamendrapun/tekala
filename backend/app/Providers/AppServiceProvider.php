@@ -26,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
         Model::shouldBeStrict(! $this->app->isProduction());
 
         RateLimiter::for('api', fn (Request $request): Limit => Limit::perMinute(60)
-            ->by($request->user()->id ?? $request->ip()));
+            ->by($this->visitor($request)));
 
         RateLimiter::for('login', $this->limitGuessing(...));
 
@@ -34,11 +34,40 @@ class AppServiceProvider extends ServiceProvider
         // be able to ask for a new one.
         RateLimiter::for('password', $this->limitGuessing(...));
 
-        RateLimiter::for('register', fn (Request $request): Limit => Limit::perMinute(10)->by($request->ip()));
+        RateLimiter::for('register', $this->limitCreating(...));
+        RateLimiter::for('order', $this->limitCreating(...));
 
         // The package also looks for a token in the address, where it would end up
         // in log files and in the browser history
         $this->app->extend('tymon.jwt.parser', fn (Parser $parser): Parser => $parser->setChain([new AuthHeaders]));
+    }
+
+    /** Many visitors of the live demo use the same account at the same time. */
+    private function visitor(Request $request): string
+    {
+        $user = $request->user();
+
+        return match (true) {
+            $user === null => (string) $request->ip(),
+            $user->isDemo() => $user->id.'|'.$request->ip(),
+            default => (string) $user->id,
+        };
+    }
+
+    /**
+     * In the live demo, nobody should fill the database or reserve all crafts.
+     *
+     * @return list<Limit>
+     */
+    private function limitCreating(Request $request): array
+    {
+        $limits = [Limit::perMinute(10)->by('minute|'.$request->ip())];
+
+        if (config()->boolean('shop.demo')) {
+            $limits[] = Limit::perHour(20)->by('hour|'.$request->ip());
+        }
+
+        return $limits;
     }
 
     /**

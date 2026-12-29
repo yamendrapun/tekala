@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\WebsiteController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -13,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         apiPrefix: 'api/v1',
+        // Every other address is a page of the website, but a missing file is a 404
+        then: fn () => Route::get('{page?}', WebsiteController::class)
+            ->where('page', '(?!(api|assets|storage)(/|$))[^.]*'),
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // For all addresses, so that a 404 is in the right language too. First, because Laravel

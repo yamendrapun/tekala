@@ -12,7 +12,7 @@ class StatusTest extends TestCase
     {
         $this->getJson('/api/v1/status')
             ->assertOk()
-            ->assertExactJson(['data' => ['name' => 'Tekala', 'status' => 'ok', 'locale' => 'en']]);
+            ->assertExactJson(['data' => ['name' => 'Tekala', 'status' => 'ok', 'locale' => 'en', 'is_demo' => false]]);
     }
 
     #[DataProvider('languages')]
