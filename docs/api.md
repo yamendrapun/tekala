@@ -137,7 +137,7 @@ Each craft in the list looks like this. `image` is `null` when there is no pictu
 }
 ```
 
-`GET /products/{slug}` adds `description`, `images` and `product_idea_id`, the vote to bring the craft back, or `null`. `can_review` says if this customer can write a review now, and is `null` for a visitor. A hidden craft gives 404.
+`GET /products/{slug}` adds `description`, `images` and `product_idea_id`, the vote to bring the craft back, or `null`. `can_review` says if this customer can write a review now, and is `null` for a visitor. `my_review` is the customer's own review, or `null`. A hidden craft gives 404.
 
 ## Cart
 

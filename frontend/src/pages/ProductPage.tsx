@@ -10,6 +10,7 @@ import { yen } from '../products/price'
 import { ProductPicture } from '../products/ProductPicture'
 import { Stars } from '../products/Stars'
 import type { ProductDetail } from '../products/types'
+import { Reviews } from '../reviews/Reviews'
 import { useText } from '../text/locale'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -19,7 +20,7 @@ const FEW = 3
 export function ProductPage() {
   const text = useText()
   const { slug = '' } = useParams()
-  const product = useApi<{ data: ProductDetail }>(`/products/${encodeURIComponent(slug)}`)
+  const product = useApi<{ data: ProductDetail }>(`/products/${encodeURIComponent(slug)}`, { isPersonal: true })
 
   if (product.isPending) return <p role="status">{text.loading}</p>
   if (product.error instanceof ApiError && product.error.status === 404) return <NotFoundPage />
@@ -34,37 +35,46 @@ function Details({ product }: { product: ProductDetail }) {
   usePageTitle(product.name)
 
   return (
-    <div className="grid gap-8 md:grid-cols-2 lg:gap-14">
-      <Gallery product={product} />
+    <>
+      <div className="grid gap-8 md:grid-cols-2 lg:gap-14">
+        <Gallery product={product} />
 
-      <div>
-        <nav aria-label={text.youAreHere} className="text-sm text-stone-700">
-          <Link to={shopAddress({ origin: product.origin })} className="underline">
-            {text[product.origin]}
-          </Link>
-          <span aria-hidden className="mx-2">
-            /
-          </span>
-          <Link to={shopAddress({ category: product.category.slug })} className="underline">
-            {product.category.name}
-          </Link>
-        </nav>
+        <div>
+          <nav aria-label={text.youAreHere} className="text-sm text-stone-700">
+            <Link to={shopAddress({ origin: product.origin })} className="underline">
+              {text[product.origin]}
+            </Link>
+            <span aria-hidden className="mx-2">
+              /
+            </span>
+            <Link to={shopAddress({ category: product.category.slug })} className="underline">
+              {product.category.name}
+            </Link>
+          </nav>
 
-        <h1 className="mt-3 mb-2 text-3xl font-bold sm:text-4xl">{product.name}</h1>
-        <Stars rating={product.rating} count={product.reviews_count} />
+          <h1 className="mt-3 mb-2 text-3xl font-bold sm:text-4xl">{product.name}</h1>
+          {product.rating !== null && (
+            // Not a plain link, because the router would scroll back up
+            <Link to="#reviews" className="inline-block py-1 hover:underline">
+              <Stars rating={product.rating} count={product.reviews_count} />
+            </Link>
+          )}
 
-        <p className="mt-5 text-2xl font-semibold">
-          {yen(product.price)} <span className="text-base font-normal text-stone-600">{text.taxIncluded}</span>
-        </p>
-        <p className={`mt-1 ${product.stock <= FEW ? 'font-medium text-orange-900' : 'text-stone-600'}`}>
-          {product.stock === 0 ? text.soldOut : product.stock <= FEW ? text.onlyLeft(product.stock) : text.inStock}
-        </p>
+          <p className="mt-5 text-2xl font-semibold">
+            {yen(product.price)} <span className="text-base font-normal text-stone-600">{text.taxIncluded}</span>
+          </p>
+          <p className={`mt-1 ${product.stock <= FEW ? 'font-medium text-orange-900' : 'text-stone-600'}`}>
+            {product.stock === 0 ? text.soldOut : product.stock <= FEW ? text.onlyLeft(product.stock) : text.inStock}
+          </p>
 
-        <AddToCart product={product} />
+          <AddToCart product={product} />
 
-        <p className="mt-6 max-w-prose leading-relaxed whitespace-pre-line text-stone-800">{product.description}</p>
+          <p className="mt-6 max-w-prose leading-relaxed whitespace-pre-line text-stone-800">{product.description}</p>
+        </div>
       </div>
-    </div>
+
+      <Reviews product={product} />
+    </>
   )
 }
 

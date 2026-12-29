@@ -32,12 +32,18 @@ class ReviewTest extends TestCase
     {
         $this->buy(Order::factory()->paid());
         $this->actingAs($this->user);
-        $this->getJson('/api/v1/products/scarf')->assertJsonPath('data.can_review', true);
+        $this->getJson('/api/v1/products/scarf')->assertJsonPath('data.can_review', true)->assertJsonPath('data.my_review', null);
 
         $this->postJson(self::REVIEWS, ['rating' => 5, 'comment' => 'とても暖かいです。'])->assertCreated()
             ->assertJson(['data' => ['rating' => 5, 'comment' => 'とても暖かいです。', 'author' => 'H. S.', 'is_mine' => true]]);
 
-        $this->getJson('/api/v1/products/scarf')->assertJsonPath('data.can_review', false);
+        $this->getJson('/api/v1/products/scarf')->assertJsonPath('data.can_review', false)
+            ->assertJsonPath('data.my_review.rating', 5)
+            ->assertJsonPath('data.my_review.author', 'H. S.')
+            ->assertJsonPath('data.my_review.is_mine', true);
+        // Only for the one who wrote it
+        $this->actingAs(User::factory()->create())->getJson('/api/v1/products/scarf')->assertJsonPath('data.my_review', null);
+        $this->actingAs($this->user);
         $this->postJson(self::REVIEWS, ['rating' => 1])->assertConflict()
             ->assertJsonPath('message', 'You have reviewed this craft already. You can change your review.');
         $this->assertSame(1, Review::count());
@@ -116,7 +122,8 @@ class ReviewTest extends TestCase
         $this->getJson('/api/v1/products/new')
             ->assertJsonPath('data.rating', null)
             ->assertJsonPath('data.reviews_count', 0)
-            ->assertJsonPath('data.can_review', null);
+            ->assertJsonPath('data.can_review', null)
+            ->assertJsonPath('data.my_review', null);
     }
 
     public function test_a_customer_changes_and_deletes_only_their_own_review(): void

@@ -141,6 +141,29 @@ test('a new password needs the current one and is not kept in the form', async (
   expect(form.getByLabelText<HTMLInputElement>('Current password').value).toBe('')
 })
 
+test('a new email address is saved with the current password', async () => {
+  let email = 'hana@example.com'
+  fakeApi({
+    ...login,
+    'GET /me': () => [200, { data: { ...user, email } }],
+    'PATCH /me': ({ body }) => {
+      expect(body).toEqual({ email: 'new@example.com', current_password: 'password' })
+      email = 'new@example.com'
+      return [200, { data: { ...user, email } }]
+    },
+  })
+  open('/account')
+
+  const fold = (await screen.findByText('Change the email', { selector: 'summary' })).closest('details')!
+  fold.open = true
+  await userEvent.type(within(fold).getByLabelText('New email'), 'new@example.com')
+  await userEvent.type(within(fold).getByLabelText('Current password'), 'password')
+  await userEvent.click(within(fold).getByRole('button', { name: 'Change the email' }))
+
+  expect(await within(fold).findByText('Now: new@example.com')).toBeTruthy()
+  expect(within(fold).getByText('Saved.')).toBeTruthy()
+})
+
 test('deleting the account ends the login and says goodbye', async () => {
   fakeApi({ ...login, 'DELETE /me': () => [204] })
   const router = open('/account')

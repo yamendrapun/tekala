@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Product;
+use App\Models\Review;
 use Illuminate\Http\Request;
 
 /**
@@ -11,7 +12,7 @@ use Illuminate\Http\Request;
 class ProductDetailResource extends ProductResource
 {
     /** @param  bool|null  $canReview  null for a visitor */
-    public function __construct(Product $product, private readonly ?bool $canReview)
+    public function __construct(Product $product, private readonly ?bool $canReview, private readonly ?Review $myReview)
     {
         parent::__construct($product);
     }
@@ -25,6 +26,8 @@ class ProductDetailResource extends ProductResource
             // The website can send the customer to the vote when the craft is sold out
             'product_idea_id' => $this->openIdea?->id,
             'can_review' => $this->canReview,
+            // Otherwise the customer would have to look for it in the pages of the list
+            'my_review' => $this->myReview ? new ReviewResource($this->myReview) : null,
             'images' => ProductImageResource::collection($this->images),
         ];
     }
