@@ -21,6 +21,7 @@ const scarf: ProductDetail = {
   images: [],
   can_review: null,
   my_review: null,
+  product_idea: null,
 }
 const other: Review = { id: 1, rating: 4, comment: 'Light and warm.', author: 'T. K.', is_mine: false, created_at: '2030-01-01T00:00:00Z' }
 const mine: Review = { ...other, id: 2, rating: 5, comment: 'Lovely.', author: 'H. S.', is_mine: true }

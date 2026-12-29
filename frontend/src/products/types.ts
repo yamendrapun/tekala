@@ -1,3 +1,4 @@
+import type { Idea } from '../ideas/types'
 import type { Review } from '../reviews/types'
 
 export type Origin = 'nepal' | 'japan'
@@ -25,6 +26,8 @@ export type ProductDetail = Product & {
   /** Null for a visitor, who has to log in first */
   can_review: boolean | null
   my_review: Review | null
+  /** The vote to bring a sold-out craft back */
+  product_idea: Idea | null
 }
 
 export type Page<T> = {

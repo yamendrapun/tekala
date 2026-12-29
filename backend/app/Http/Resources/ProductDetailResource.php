@@ -23,8 +23,8 @@ class ProductDetailResource extends ProductResource
         return [
             ...parent::toArray($request),
             'description' => $this->translated('description'),
-            // The website can send the customer to the vote when the craft is sold out
-            'product_idea_id' => $this->openIdea?->id,
+            // The customer can vote on the page of a sold-out craft
+            'product_idea' => $this->openIdea ? new ProductIdeaResource($this->openIdea) : null,
             'can_review' => $this->canReview,
             // Otherwise the customer would have to look for it in the pages of the list
             'my_review' => $this->myReview ? new ReviewResource($this->myReview) : null,
