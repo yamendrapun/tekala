@@ -8,6 +8,8 @@ type Props = {
   submitLabel: string;
   /** Shown after saving, for a form that stays on the page */
   savedMessage?: string;
+  /** Empties the form after saving, to add the next thing */
+  isEmptiedAfterwards?: boolean;
   /** For something that can't be undone */
   isDangerous?: boolean;
   /** Gets the wrong fields that the API reported */
@@ -18,6 +20,7 @@ export function Form({
   onSubmit,
   submitLabel,
   savedMessage,
+  isEmptiedAfterwards = false,
   isDangerous = false,
   children,
 }: Props) {
@@ -25,11 +28,13 @@ export function Form({
   const form = useRef<HTMLFormElement>(null);
   const { mutate, isPending, isSuccess, error } = useMutation({
     mutationFn: onSubmit,
-    // Passwords must not stay in a form that has been saved
-    onSuccess: () =>
+    onSuccess: () => {
+      if (isEmptiedAfterwards) form.current?.reset();
+      // Passwords must not stay in a form that has been saved
       form.current
         ?.querySelectorAll<HTMLInputElement>("[type=password]")
-        .forEach((field) => (field.value = "")),
+        .forEach((field) => (field.value = ""));
+    },
   });
 
   const errors = error instanceof ApiError ? error.errors : {};

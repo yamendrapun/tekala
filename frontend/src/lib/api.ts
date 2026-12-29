@@ -97,6 +97,8 @@ function remember({ data }: Login): User {
 
 async function send<T>(path: string, options: Options): Promise<T> {
   const { method = 'GET', body, signal } = options
+  // The browser itself writes the header of a form with a file
+  const isFile = body instanceof FormData
 
   const response = await fetch(`/api/v1${path}`, {
     method,
@@ -105,9 +107,9 @@ async function send<T>(path: string, options: Options): Promise<T> {
       Accept: 'application/json',
       'Accept-Language': getLocale(),
       ...(accessToken === null ? {} : { Authorization: `Bearer ${accessToken}` }),
-      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+      ...(body === undefined || isFile ? {} : { 'Content-Type': 'application/json' }),
     },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined || isFile ? body : JSON.stringify(body),
   })
 
   // A server that is down answers with HTML or nothing at all

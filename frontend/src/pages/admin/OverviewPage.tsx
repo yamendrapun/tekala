@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { nameIn } from '../../admin/nameIn'
 import type { Overview } from '../../admin/types'
 import { LoadError } from '../../components/LoadError'
 import { useApi } from '../../lib/useApi'
@@ -55,8 +56,8 @@ function Numbers({ overview: { sales, orders_to_ship, low_stock } }: { overview:
           <ul className="divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white px-5">
             {low_stock.map((craft) => (
               <li key={craft.id} className="flex justify-between gap-4 py-3">
-                <Link to={`/products/${craft.slug}`} className="underline">
-                  {locale === 'ja' ? craft.name_ja : craft.name_en}
+                <Link to={`/admin/crafts/${craft.id}/stock`} className="underline">
+                  {nameIn(locale, craft)}
                 </Link>
                 <span className={craft.stock === 0 ? 'font-semibold text-red-800' : ''}>
                   {craft.stock === 0 ? text.soldOut : text.onlyLeft(craft.stock)}

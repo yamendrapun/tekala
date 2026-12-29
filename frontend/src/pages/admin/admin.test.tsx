@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test } from 'vitest'
 import type { AdminOrder } from '../../admin/types'
 import { logOut } from '../../lib/api'
-import { fakeApi, open } from '../../test-utils'
+import { fakeApi, loginAs, open } from '../../test-utils'
 
 const customer = { id: 2, name: 'Hana Sato', email: 'hana@example.com' }
 const order: AdminOrder = {
@@ -35,11 +35,6 @@ const page = (data: unknown[], meta = {}): [number, unknown] => [
   200,
   { data, meta: { current_page: 1, last_page: 1, total: data.length, ...meta } },
 ]
-const loginAs = (is_admin: boolean) => ({
-  'POST /auth/refresh': () =>
-    [200, { data: { user: { id: 1, name: 'Admin', email: 'admin@example.com', locale: 'en', is_admin }, access_token: 'a' } }] as [number, unknown],
-})
-
 beforeEach(() => localStorage.setItem('tekala.has-login', '1'))
 
 afterEach(async () => {

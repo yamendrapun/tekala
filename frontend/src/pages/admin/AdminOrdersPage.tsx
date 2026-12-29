@@ -1,8 +1,8 @@
-import type { FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import type { AdminOrderSummary } from '../../admin/types'
 import { LoadError } from '../../components/LoadError'
 import { Pagination } from '../../components/Pagination'
+import { SearchBox } from '../../components/SearchBox'
 import { Tabs } from '../../components/Tabs'
 import { useApi } from '../../lib/useApi'
 import { usePageTitle } from '../../lib/usePageTitle'
@@ -26,12 +26,6 @@ export function AdminOrdersPage() {
   })
   usePageTitle(text.orders)
 
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const words = String(new FormData(event.currentTarget).get('search')).trim()
-    navigate(withQuery('/admin/orders', { status, search: words }))
-  }
-
   const tabs = [null, ...STATUSES].map((name) => ({
     to: withQuery('/admin/orders', { status: name, search }),
     label: name ? text.shortStatus[name] : text.all,
@@ -42,21 +36,11 @@ export function AdminOrdersPage() {
     <>
       <h1 className="mb-6 text-3xl font-bold">{text.orders}</h1>
 
-      {/* The key shows the right words after the back button */}
-      <form key={search} onSubmit={submit} className="mb-4 flex max-w-md">
-        <input
-          type="search"
-          name="search"
-          aria-label={text.searchOrders}
-          placeholder={text.searchOrders}
-          defaultValue={search ?? ''}
-          maxLength={100}
-          className="w-full min-w-0 rounded-l-lg border border-stone-400 bg-white px-3 py-2.5 placeholder:text-stone-500"
-        />
-        <button type="submit" className="shrink-0 rounded-r-lg border border-l-0 border-stone-400 bg-stone-100 px-4 hover:bg-stone-200">
-          {text.search}
-        </button>
-      </form>
+      <SearchBox
+        label={text.searchOrders}
+        value={search}
+        onSearch={(words) => navigate(withQuery('/admin/orders', { status, search: words }))}
+      />
       <Tabs label={text.orders} tabs={tabs} />
 
       <div className="mt-6">
