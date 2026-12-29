@@ -21,9 +21,16 @@ class OrderController extends Controller
         $orders = Order::query()
             ->with(['items', 'user'])
             ->when($request->validated('status'), fn (Builder $query, string $status) => $query->where('status', $status))
-            ->when($request->validated('search'), function (Builder $query, string $search): void {
+            ->when($request->validated('search'), function (Builder $query, string $search) use ($request): void {
                 // % and _ mean "anything" in SQL, but not to a person
                 $pattern = '%'.addcslashes($search, '%_\\').'%';
+
+                // A search for hidden names and emails would give them away letter by letter
+                if ($request->user()?->isDemo()) {
+                    $query->where('number', 'like', $pattern);
+
+                    return;
+                }
 
                 $query->where(fn (Builder $query) => $query
                     ->whereAny(['number', 'ship_name'], 'like', $pattern)

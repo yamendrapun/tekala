@@ -4,9 +4,8 @@ namespace Tests\Feature\Products;
 
 use App\Models\ProductIdea;
 use App\Models\ProductImage;
+use App\Models\User;
 use Database\Seeders\PhotoSeeder;
-use Database\Seeders\ProductIdeaSeeder;
-use Database\Seeders\ProductSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -18,7 +17,9 @@ class DemoPhotoTest extends TestCase
     public function test_the_demo_photos_can_be_added_twice(): void
     {
         Storage::fake('public');
-        $this->seed([ProductSeeder::class, ProductIdeaSeeder::class, PhotoSeeder::class]);
+        $this->seed();
+        // The demo accounts can't add an address in the live demo
+        $this->assertSame(2, User::has('addresses', '=', 1)->count());
         $this->seed(PhotoSeeder::class);
 
         // All 24 crafts and 6 ideas, each in two sizes

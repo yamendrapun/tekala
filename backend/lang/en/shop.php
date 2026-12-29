@@ -6,6 +6,7 @@ return [
     'cannot_pay' => 'This order can no longer be paid.',
     'cannot_ship' => 'Only a paid order can be shipped.',
     'category_in_use' => 'This category still has crafts. Move them to another category first.',
+    'demo_account' => 'This is a demo account, so nothing is saved here.',
     'idea_is_finished' => 'This craft is in the shop already. Please create a new idea instead.',
     'idea_needs_craft' => 'Please link a craft first that is visible in the shop and in stock.',
     'not_enough_stock' => 'Sorry, there are not enough left of ":name" (:stock in stock).',

@@ -26,6 +26,8 @@ export type User = {
   email: string
   locale: Locale
   is_admin: boolean
+  /** Shared by all visitors of the live demo, and can't change everything */
+  is_demo: boolean
 }
 
 type Login = { data: { user: User; access_token: string } }
