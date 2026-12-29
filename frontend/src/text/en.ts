@@ -187,6 +187,7 @@ export const en = {
   passwordChanged: 'Your new password is saved. Please log in with it.',
 
   demoAccount: 'You are using the shared demo account. You can order, vote and write reviews, but the account and its address stay as they are.',
+  demoRegister: 'This is a demo. Every night at 4:00 in Japan, all accounts, orders and reviews are deleted. Please choose a password that you use nowhere else.',
   demoAdmin: 'You are using the demo account. You can look at everything, but nothing is saved. The names and addresses of other visitors are hidden.',
 
   admin: 'Admin',

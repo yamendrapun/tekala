@@ -9,6 +9,9 @@ return [
     // then look at everything, but not change the account or anything in the admin part.
     'demo' => (bool) env('DEMO_MODE', false),
 
+    // The finished website, which "composer website" puts here
+    'website' => resource_path('website.html'),
+
     'demo_accounts' => ['customer@example.com', 'admin@example.com'],
 
     'shipping_fee' => 600,

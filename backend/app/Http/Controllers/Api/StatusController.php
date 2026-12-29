@@ -20,6 +20,8 @@ class StatusController extends Controller
                 'name' => config('app.name'),
                 'status' => 'ok',
                 'locale' => app()->getLocale(),
+                // The website then says that everything is deleted at night
+                'is_demo' => config()->boolean('shop.demo'),
             ],
         ]);
     }

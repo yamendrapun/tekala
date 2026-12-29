@@ -56,7 +56,7 @@ Route::middleware('auth')->group(function (): void {
 
     Route::prefix('orders')->controller(OrderController::class)->group(function (): void {
         Route::get('', 'index');
-        Route::post('', 'store');
+        Route::post('', 'store')->middleware('throttle:order');
         Route::get('{number}', 'show');
         Route::post('{number}/payment', 'pay');
         Route::post('{number}/cancel', 'cancel');

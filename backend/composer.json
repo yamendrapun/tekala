@@ -8,6 +8,7 @@
         "php": "^8.3",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
+        "league/flysystem-aws-s3-v3": "^3.0",
         "php-open-source-saver/jwt-auth": "^2.10",
         "stripe/stripe-php": "^24.0"
     },
@@ -41,6 +42,17 @@
             "@php artisan jwt:secret --force",
             "@php artisan migrate --force",
             "@php artisan storage:link --force"
+        ],
+        "website": [
+            "Composer\\Config::disableProcessTimeout",
+            "npm --prefix ../frontend ci --include=dev",
+            "npm --prefix ../frontend run build",
+            "@website:copy"
+        ],
+        "website:copy": [
+            "rm -rf public/assets",
+            "cp -R ../frontend/dist/. public/",
+            "mv public/index.html resources/website.html"
         ],
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",

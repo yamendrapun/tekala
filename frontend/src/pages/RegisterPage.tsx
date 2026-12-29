@@ -1,7 +1,9 @@
 import { Link, Navigate, useLocation } from 'react-router'
 import { useAuth } from '../auth/auth-context'
 import { Form } from '../components/Form'
+import { Notice } from '../components/Notice'
 import { TextField } from '../components/TextField'
+import { useApi } from '../lib/useApi'
 import { usePageTitle } from '../lib/usePageTitle'
 import { useText } from '../text/locale'
 
@@ -9,6 +11,7 @@ export function RegisterPage() {
   const { user, register } = useAuth()
   const { state } = useLocation()
   const text = useText()
+  const status = useApi<{ data: { is_demo: boolean } }>('/status')
   usePageTitle(text.createAnAccount)
 
   if (user) return <Navigate to={state?.from ?? '/account'} replace />
@@ -16,6 +19,8 @@ export function RegisterPage() {
   return (
     <div className="mx-auto max-w-md">
       <h1 className="mb-6 text-3xl font-bold">{text.createAnAccount}</h1>
+
+      {status.data?.data.is_demo && <Notice>{text.demoRegister}</Notice>}
 
       <Form onSubmit={register} submitLabel={text.createAccount}>
         {(errors) => (

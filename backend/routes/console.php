@@ -9,18 +9,21 @@ Schedule::command('model:prune', ['--model' => [RefreshToken::class]])->daily();
 // Deletes links to a new password that are too old
 Schedule::command('auth:clear-resets')->daily();
 
-// Only in the live demo: deletes what visitors left, at night in Japan
-Schedule::command('demo:reset')
-    ->dailyAt('04:00')
-    ->timezone('Asia/Tokyo')
-    ->when(fn (): bool => config()->boolean('shop.demo'));
+// Gives the crafts of unpaid orders back to other customers. The server of the live demo
+// sleeps when nobody is there, and every job wakes it up, so there it runs less often.
+$cancelExpired = Schedule::command('orders:cancel-expired')->withoutOverlapping();
+config()->boolean('shop.demo') ? $cancelExpired->hourly() : $cancelExpired->everyMinute();
 
-// Gives the crafts of unpaid orders back to other customers
-Schedule::command('orders:cancel-expired')->everyMinute()->withoutOverlapping();
+// Deletes what visitors left in the live demo, at night in Japan
+if (config()->boolean('shop.demo')) {
+    Schedule::command('demo:reset')->dailyAt('04:00')->timezone('Asia/Tokyo');
+}
 
 // Sends the emails that wait in the queue. This way the shop needs no second program
-// that always runs.
-Schedule::command('queue:work', ['--stop-when-empty', '--max-time=50'])
-    ->everyMinute()
-    ->withoutOverlapping(5)
-    ->runInBackground();
+// that always runs. With QUEUE_CONNECTION=deferred, nothing waits.
+if (config('queue.default') === 'database') {
+    Schedule::command('queue:work', ['--stop-when-empty', '--max-time=50'])
+        ->everyMinute()
+        ->withoutOverlapping(5)
+        ->runInBackground();
+}
