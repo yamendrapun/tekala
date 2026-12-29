@@ -1,3 +1,5 @@
+import type { Review } from '../reviews/types'
+
 export type Origin = 'nepal' | 'japan'
 
 export type Picture = { url: string; small_url: string; alt: string }
@@ -20,6 +22,9 @@ export type Product = {
 export type ProductDetail = Product & {
   description: string
   images: Picture[]
+  /** Null for a visitor, who has to log in first */
+  can_review: boolean | null
+  my_review: Review | null
 }
 
 export type Page<T> = {

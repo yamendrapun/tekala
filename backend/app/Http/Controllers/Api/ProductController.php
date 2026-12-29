@@ -31,10 +31,9 @@ class ProductController extends Controller
 
         // The website shows the form for a review only to somebody who can send it
         $user = $request->user();
-        $canReview = $user === null
-            ? null
-            : $product->wasBoughtBy($user) && $user->reviews()->where('product_id', $product->id)->doesntExist();
+        $myReview = $user?->reviews()->where('product_id', $product->id)->first()?->setRelation('user', $user);
+        $canReview = $user === null ? null : $myReview === null && $product->wasBoughtBy($user);
 
-        return new ProductDetailResource($product, $canReview);
+        return new ProductDetailResource($product, $canReview, $myReview);
     }
 }
