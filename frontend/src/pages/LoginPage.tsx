@@ -1,5 +1,6 @@
 import { Link, Navigate, useLocation } from 'react-router'
 import { useAuth } from '../auth/auth-context'
+import { DemoLogin } from '../auth/DemoLogin'
 import { Form } from '../components/Form'
 import { TextField } from '../components/TextField'
 import { usePageTitle } from '../lib/usePageTitle'
@@ -23,6 +24,8 @@ export function LoginPage() {
           {text.passwordChanged}
         </p>
       )}
+
+      <DemoLogin />
 
       <Form onSubmit={logIn} submitLabel={text.logIn}>
         {(errors) => (

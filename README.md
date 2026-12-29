@@ -4,6 +4,8 @@ A demo online shop for handmade crafts from Nepal and Japan, in English and Japa
 
 **Te** (手) is "hand" in Japanese and **kala** (कला) is "art" in Nepali.
 
+**[Try the live demo](https://tekala.laravel.cloud)**. On the login page you can enter as a customer or as the admin with one click. The server sleeps when nobody is there, so the first page can take a few seconds.
+
 ![The home page with the newest crafts](docs/images/home.webp)
 
 ## What you can do
@@ -32,7 +34,7 @@ On a phone:
 - **Backend:** Laravel 13, PHP 8.5, MySQL 9.7, JWT login, Stripe
 - **Frontend:** React 19, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS
 - **Quality:** PHPUnit, Larastan, Pint, Vitest and oxlint, run by GitHub Actions for every pull request
-- Docker for everything
+- Docker for development, Laravel Cloud for the live demo
 
 ## Worth a look in the code
 
