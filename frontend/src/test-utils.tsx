@@ -22,10 +22,10 @@ export function open(address: string) {
 }
 
 /** The answer for somebody who is logged in already. Needs "tekala.has-login" in the localStorage. */
-export const loginAs = (is_admin: boolean) => ({
+export const loginAs = (is_admin: boolean, is_demo = false) => ({
   'POST /auth/refresh': (): [number, unknown] => [
     200,
-    { data: { user: { id: 1, name: 'Admin', email: 'admin@example.com', locale: 'en', is_admin }, access_token: 'a' } },
+    { data: { user: { id: 1, name: 'Admin', email: 'admin@example.com', locale: 'en', is_admin, is_demo }, access_token: 'a' } },
   ],
 })
 

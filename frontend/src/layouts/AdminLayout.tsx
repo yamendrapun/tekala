@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router'
 import { useAuth } from '../auth/auth-context'
+import { DemoNote } from '../components/DemoNote'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { useText } from '../text/locale'
 import { SideMenu } from './SideMenu'
@@ -22,6 +23,7 @@ export function AdminLayout() {
 
   return (
     <SideMenu label={text.admin} links={links}>
+      <DemoNote>{text.demoAdmin}</DemoNote>
       <Outlet />
     </SideMenu>
   )

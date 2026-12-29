@@ -75,6 +75,7 @@ test('the overview shows the sales and what needs attention', async () => {
   expect(screen.getByText('Only 2 left')).toBeTruthy()
   expect(screen.getByRole('link', { name: 'See the orders' }).getAttribute('href')).toBe('/admin/orders?status=paid')
   expect(screen.getByRole('link', { name: 'Admin' })).toBeTruthy()
+  expect(screen.queryByText(/demo account/)).toBeNull()
 })
 
 test('orders are searched within one status', async () => {
@@ -161,4 +162,11 @@ test('the admin removes a review', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Yes, remove it' }))
 
   expect(await screen.findByText('No reviews yet.')).toBeTruthy()
+})
+
+test('the demo admin reads that nothing is saved', async () => {
+  fakeApi({ ...loginAs(true, true), 'GET /admin/orders': () => page([order]) })
+  open('/admin/orders')
+
+  expect(await screen.findByText(/You can look at everything, but nothing is saved/)).toBeTruthy()
 })

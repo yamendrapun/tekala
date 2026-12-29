@@ -5,6 +5,12 @@
  */
 return [
 
+    // For the live demo, where everybody knows the password of the demo accounts. They can
+    // then look at everything, but not change the account or anything in the admin part.
+    'demo' => (bool) env('DEMO_MODE', false),
+
+    'demo_accounts' => ['customer@example.com', 'admin@example.com'],
+
     'shipping_fee' => 600,
 
     'free_shipping_from' => 10_000,

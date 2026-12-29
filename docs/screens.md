@@ -25,6 +25,7 @@ The sketches are made in [screens.html](screens.html).
 - **Shipping and paying back ask once more.** Both send an email or money and can't be undone, so the question names the amount.
 - **The keyboard starts at the content of each new page.** A filter or a tab changes only the list, so there it stays where it is.
 - **A page with a bug says so and keeps the menu.** Without that, the visitor would see an empty page.
+- **A demo account says at once what it can't do.** The forms are still there, because visitors should see them.
 - **A new craft starts hidden.** It gets its pictures and stock first, and the admin then shows it.
 - **Closing a vote has its own button.** It emails everybody who voted and can't be undone, so it is not one more choice in the form.
 - **A customer who opens an admin page sees "page not found".** The API refuses the request in any case.

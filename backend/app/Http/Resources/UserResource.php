@@ -18,6 +18,7 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'locale' => $this->locale,
             'is_admin' => $this->is_admin,
+            'is_demo' => $this->isDemo(),
         ];
     }
 }

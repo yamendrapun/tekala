@@ -58,6 +58,12 @@ class User extends Authenticatable implements HasLocalePreference, JWTSubject
             ->implode(' ');
     }
 
+    /** An account that all visitors of the live demo share. */
+    public function isDemo(): bool
+    {
+        return config()->boolean('shop.demo') && in_array($this->email, config()->array('shop.demo_accounts'), true);
+    }
+
     /** The language of the emails. */
     public function preferredLocale(): string
     {

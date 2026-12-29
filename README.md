@@ -27,7 +27,7 @@ docker compose exec api composer setup
 docker compose exec api php artisan db:seed
 ```
 
-The last command adds 24 crafts with photos and two demo accounts, `customer@example.com` and `admin@example.com`, both with the password `password`.
+The last command adds 24 crafts with photos and two demo accounts, `customer@example.com` and `admin@example.com`, both with the password `password`. On your computer they can change everything. For a public demo, set `DEMO_MODE=true` in `backend/.env`, and they can only look.
 
 If you set up the project before it had photos, add them with `docker compose exec api php artisan db:seed --class=PhotoSeeder`.
 

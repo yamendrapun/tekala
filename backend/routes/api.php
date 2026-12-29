@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\StatusController;
 use App\Http\Controllers\Api\StripeWebhookController;
 use App\Http\Middleware\EnsureAdmin;
+use App\Http\Middleware\RefuseDemoAccount;
 use Illuminate\Support\Facades\Route;
 
 // Every address here starts with /api/v1
@@ -42,10 +43,11 @@ Route::prefix('auth')->controller(PasswordController::class)->middleware('thrott
 
 Route::middleware('auth')->group(function (): void {
     Route::get('me', [MeController::class, 'show']);
-    Route::patch('me', [MeController::class, 'update'])->middleware('throttle:password');
-    Route::delete('me', [MeController::class, 'destroy'])->middleware('throttle:password');
+    Route::patch('me', [MeController::class, 'update'])->middleware([RefuseDemoAccount::class, 'throttle:password']);
+    Route::delete('me', [MeController::class, 'destroy'])->middleware([RefuseDemoAccount::class, 'throttle:password']);
 
-    Route::prefix('addresses')->controller(AddressController::class)->group(function (): void {
+    // Visitors of the live demo share one account, and must not find each other's addresses there
+    Route::prefix('addresses')->controller(AddressController::class)->middleware(RefuseDemoAccount::class)->group(function (): void {
         Route::get('', 'index');
         Route::post('', 'store');
         Route::patch('{id}', 'update')->whereNumber('id');
@@ -67,7 +69,7 @@ Route::middleware('auth')->group(function (): void {
     Route::put('product-ideas/{id}/vote', [ProductIdeaController::class, 'vote'])->whereNumber('id');
     Route::delete('product-ideas/{id}/vote', [ProductIdeaController::class, 'unvote'])->whereNumber('id');
 
-    Route::prefix('admin')->middleware(EnsureAdmin::class)->group(function (): void {
+    Route::prefix('admin')->middleware([EnsureAdmin::class, RefuseDemoAccount::class])->group(function (): void {
         Route::get('overview', Admin\OverviewController::class);
 
         Route::prefix('categories')->controller(Admin\CategoryController::class)->group(function (): void {

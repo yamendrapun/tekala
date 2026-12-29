@@ -186,6 +186,9 @@ export const en = {
   askForNewLink: 'Ask for a new link',
   passwordChanged: 'Your new password is saved. Please log in with it.',
 
+  demoAccount: 'You are using the shared demo account. You can order, vote and write reviews, but the account and its address stay as they are.',
+  demoAdmin: 'You are using the demo account. You can look at everything, but nothing is saved. The names and addresses of other visitors are hidden.',
+
   admin: 'Admin',
   overview: 'Overview',
   orders: 'Orders',
