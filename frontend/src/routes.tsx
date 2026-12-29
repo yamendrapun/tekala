@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router'
 import { RequireLogin } from './auth/RequireLogin'
 import { AccountLayout } from './layouts/AccountLayout'
 import { AdminLayout } from './layouts/AdminLayout'
+import { CraftLayout } from './layouts/CraftLayout'
 import { ShopLayout } from './layouts/ShopLayout'
 import { AccountPage } from './pages/AccountPage'
 import { AddressesPage } from './pages/AddressesPage'
@@ -23,6 +24,15 @@ import { VotePage } from './pages/VotePage'
 import { AdminOrderPage } from './pages/admin/AdminOrderPage'
 import { AdminOrdersPage } from './pages/admin/AdminOrdersPage'
 import { AdminReviewsPage } from './pages/admin/AdminReviewsPage'
+import { CategoriesPage } from './pages/admin/CategoriesPage'
+import { CraftPage } from './pages/admin/CraftPage'
+import { CraftPicturesPage } from './pages/admin/CraftPicturesPage'
+import { CraftsPage } from './pages/admin/CraftsPage'
+import { CraftStockPage } from './pages/admin/CraftStockPage'
+import { IdeaPage } from './pages/admin/IdeaPage'
+import { IdeasPage } from './pages/admin/IdeasPage'
+import { NewCraftPage } from './pages/admin/NewCraftPage'
+import { NewIdeaPage } from './pages/admin/NewIdeaPage'
 import { OverviewPage } from './pages/admin/OverviewPage'
 
 export const routes: RouteObject[] = [
@@ -61,6 +71,21 @@ export const routes: RouteObject[] = [
               { path: 'orders', element: <AdminOrdersPage /> },
               { path: 'orders/:number', element: <AdminOrderPage /> },
               { path: 'reviews', element: <AdminReviewsPage /> },
+              { path: 'crafts', element: <CraftsPage /> },
+              { path: 'crafts/new', element: <NewCraftPage /> },
+              {
+                path: 'crafts/:id',
+                element: <CraftLayout />,
+                children: [
+                  { index: true, element: <CraftPage /> },
+                  { path: 'pictures', element: <CraftPicturesPage /> },
+                  { path: 'stock', element: <CraftStockPage /> },
+                ],
+              },
+              { path: 'categories', element: <CategoriesPage /> },
+              { path: 'ideas', element: <IdeasPage /> },
+              { path: 'ideas/new', element: <NewIdeaPage /> },
+              { path: 'ideas/:id', element: <IdeaPage /> },
               { path: '*', element: <NotFoundPage /> },
             ],
           },

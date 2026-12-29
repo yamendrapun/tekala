@@ -14,6 +14,9 @@ export function AdminLayout() {
   const links = [
     { to: '/admin', label: text.overview, isExact: true },
     { to: '/admin/orders', label: text.orders },
+    { to: '/admin/crafts', label: text.crafts },
+    { to: '/admin/categories', label: text.categories },
+    { to: '/admin/ideas', label: text.ideas },
     { to: '/admin/reviews', label: text.reviews },
   ]
 

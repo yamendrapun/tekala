@@ -21,6 +21,14 @@ export function open(address: string) {
   return router
 }
 
+/** The answer for somebody who is logged in already. Needs "tekala.has-login" in the localStorage. */
+export const loginAs = (is_admin: boolean) => ({
+  'POST /auth/refresh': (): [number, unknown] => [
+    200,
+    { data: { user: { id: 1, name: 'Admin', email: 'admin@example.com', locale: 'en', is_admin }, access_token: 'a' } },
+  ],
+})
+
 type Request = { token: string | null; body: unknown }
 
 /** Stands in for the API. Each entry answers one address, such as "POST /auth/login". */
@@ -32,10 +40,15 @@ export function fakeApi(answers: Record<string, (request: Request) => [status: n
     requests.push(name)
 
     const token = new Headers(init.headers).get('Authorization')
-    const [status, body] = answers[name]?.({ token, body: init.body && JSON.parse(String(init.body)) }) ?? [404, {}]
+    const [status, body] = answers[name]?.({ token, body: read(init.body) }) ?? [404, {}]
 
     return new Response(body === undefined ? null : JSON.stringify(body), { status })
   })
 
   return requests
+}
+
+function read(body: RequestInit['body']): unknown {
+  if (body instanceof FormData) return Object.fromEntries(body)
+  return body && JSON.parse(String(body))
 }
